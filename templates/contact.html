@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Vidyambh – Book a free trial class</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16224A; --ink-2:#3A4670; --paper:#F7F8FD; --card:#fff;
+  --marigold:#FFB400; --teal:#0E8F86; --line:#DDE1F0; --lilac:#E9EBFA;
+  --radius:14px;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Hind","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.5rem;text-decoration:none;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.logo i::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--marigold)}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav a{text-decoration:none;font-weight:500;color:var(--ink-2)}
+nav a:hover,nav a[aria-current]{color:var(--ink)}
+nav a[aria-current]{border-bottom:2px solid var(--marigold);padding-bottom:4px}
+.btn{display:inline-block;border:0;cursor:pointer;font:600 1rem var(--body);padding:12px 22px;border-radius:999px;background:var(--marigold);color:var(--ink);text-decoration:none}
+.btn:hover{filter:brightness(.95)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero + form */
+.top{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;padding:64px 0 72px;align-items:start}
+@media(max-width:900px){.top{grid-template-columns:1fr;gap:36px;padding:40px 0}}
+.deva{font-size:1.1rem;color:var(--teal);font-weight:600;margin-bottom:14px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.04;letter-spacing:-.03em}
+.lead{margin-top:20px;color:var(--ink-2);max-width:46ch}
+.facts{margin-top:32px;display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card)}
+.facts div{padding:16px 18px;border-bottom:1px solid var(--line)}
+.facts div:nth-child(odd){border-right:1px solid var(--line)}
+.facts div:nth-last-child(-n+2){border-bottom:0}
+.facts b{display:block;font-family:var(--display);font-size:1.05rem}
+.facts span{font-size:.9rem;color:var(--ink-2)}
+.chan{margin-top:28px;display:grid;gap:12px}
+.chan a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--radius);background:var(--lilac);text-decoration:none}
+.chan a:hover{background:#DEE1F7}
+.chan svg{flex:none;width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chan small{display:block;color:var(--ink-2);font-size:.85rem;line-height:1.3}
+.chan strong{font-weight:600}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px;box-shadow:0 18px 40px -24px rgba(22,34,74,.35)}
+.panel h2{font-family:var(--display);font-size:1.5rem;letter-spacing:-.01em}
+.panel>p{color:var(--ink-2);font-size:.95rem;margin:4px 0 22px}
+fieldset{border:0;padding:0;margin:0 0 20px}
+legend,label.l{display:block;font-weight:600;font-size:.95rem;margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:8px 15px;border:1.5px solid var(--line);border-radius:999px;cursor:pointer;font-size:.95rem;font-weight:500;user-select:none;background:#fff}
+.chips label:hover{border-color:var(--ink-2)}
+.chips input:checked+label{background:var(--ink);border-color:var(--ink);color:#fff}
+.chips input:focus-visible+label{outline:3px solid var(--teal);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:520px){.row{grid-template-columns:1fr}.panel{padding:22px}}
+.field{margin-bottom:18px}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;min-height:84px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,143,134,.18)}
+.err{color:#B3261E;font-size:.85rem;margin-top:5px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad select{border-color:#B3261E}
+.submit{width:100%;padding:15px;font-size:1.05rem;margin-top:4px}
+.fine{font-size:.82rem;color:var(--ink-2);margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:24px 4px}
+.done .tick{width:60px;height:60px;border-radius:50%;background:var(--teal);margin:0 auto 18px;display:grid;place-items:center}
+.done svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done h2{margin-bottom:8px}
+.done p{color:var(--ink-2);margin-bottom:20px}
+.panel.sent form{display:none}.panel.sent .done{display:block}.panel.sent>h2,.panel.sent>p{display:none}
+
+/* faq */
+.faq{padding:64px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.6fr;gap:56px}
+@media(max-width:900px){.faq{grid-template-columns:1fr;gap:24px}}
+.faq h2{font-family:var(--display);font-size:2rem;letter-spacing:-.02em;line-height:1.1}
+.faq>div>p{color:var(--ink-2);margin-top:10px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--teal)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;color:var(--ink-2);max-width:60ch}
+
+footer{background:var(--ink);color:#C9D0EE;padding:36px 0;font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer b{color:#fff;font-family:var(--display);font-size:1.15rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/"><i></i>Vidyambh</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/courses">Courses</a></li>
+        <li><a href="/about">About</a></li>
+        <li><a href="/contact" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#trial">Book free trial</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="top">
+    <div>
+      <p class="deva">विद्यारम्भ</p>
+      <h1>Start with a free trial class.</h1>
+      <p class="lead">Tell us your child's class and subjects. A Vidyambh counsellor will call you to fix a trial slot and answer your questions.</p>
+
+      <div class="facts" aria-label="At a glance">
+        <div><b>Classes 1–10</b><span>Grade coverage</span></div>
+        <div><b>CBSE and ICSE</b><span>Boards</span></div>
+        <div><b>Maths, Science, English</b><span>Core subjects</span></div>
+        <div><b>Free trial</b><span>No payment needed</span></div>
+      </div>
+
+      <div class="chan">
+        <a href="tel:+910000000000">
+          <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <span><strong>+91 00000 00000</strong><small>Call us, 10 am to 7 pm</small></span>
+        </a>
+        <a href="https://wa.me/910000000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 19z"/></svg>
+          <span><strong>WhatsApp us</strong><small>Fastest way to get a reply</small></span>
+        </a>
+        <a href="mailto:hello@vidyambh.com">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          <span><strong>hello@vidyambh.com</strong><small>We reply within one working day</small></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="panel" id="trial">
+      <h2>Book your free trial</h2>
+      <p>Takes about a minute. We'll call you back.</p>
+
+      <form id="f" novalidate>
+        <fieldset>
+          <legend>Board</legend>
+          <div class="chips">
+            <input type="radio" name="board" id="b1" value="CBSE" checked><label for="b1">CBSE</label>
+            <input type="radio" name="board" id="b2" value="ICSE"><label for="b2">ICSE</label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label class="l" for="cls">Student's class</label>
+            <select id="cls" name="cls" required>
+              <option value="">Select class</option>
+            </select>
+            <div class="err">Choose your child's class.</div>
+          </div>
+          <div class="field">
+            <label class="l" for="slot">Preferred time</label>
+            <select id="slot" name="slot">
+              <option>Morning (9 am – 12 pm)</option>
+              <option>Afternoon (12 – 4 pm)</option>
+              <option selected>Evening (4 – 8 pm)</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset>
+          <legend>Subjects needed</legend>
+          <div class="chips">
+            <input type="checkbox" name="sub" id="s1" value="Maths" checked><label for="s1">Maths</label>
+            <input type="checkbox" name="sub" id="s2" value="Science"><label for="s2">Science</label>
+            <input type="checkbox" name="sub" id="s3" value="English"><label for="s3">English</label>
+            <input type="checkbox" name="sub" id="s4" value="Social Science"><label for="s4">Social Science</label>
+            <input type="checkbox" name="sub" id="s5" value="Hindi"><label for="s5">Hindi</label>
+          </div>
+        </fieldset>
+
+        <div class="row">
+          <div class="field">
+            <label class="l" for="name">Parent's name</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+            <div class="err">Enter your name.</div>
+          </div>
+          <div class="field">
+            <label class="l" for="phone">Mobile number</label>
+            <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel-national" placeholder="10-digit number" required>
+            <div class="err">Enter a valid 10-digit mobile number.</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="l" for="msg">Anything we should know? <span style="font-weight:400;color:var(--ink-2)">(optional)</span></label>
+          <textarea id="msg" name="msg" placeholder="Example: weak in fractions, exam in 2 months"></textarea>
+        </div>
+
+        <button class="btn submit" type="submit">Request free trial</button>
+        <p class="fine">We use your number only to schedule the trial class.</p>
+      </form>
+
+      <div class="done" role="status" aria-live="polite">
+        <div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+        <h2>Request received</h2>
+        <p id="doneMsg">We'll call you shortly to confirm the trial slot.</p>
+        <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Send details on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="fq">
+    <div>
+      <h2 id="fq">Before you book</h2>
+      <p>Quick answers to what parents ask most.</p>
+    </div>
+    <div>
+      <details open><summary>Is the trial class really free?</summary><p>Yes. The trial class carries no charge and no obligation. You decide afterwards whether to continue.</p></details>
+      <details><summary>Are classes online or in person?</summary><p>Tell us what suits you in the message box. We'll confirm the available mode when we call.</p></details>
+      <details><summary>Which boards and classes do you teach?</summary><p>CBSE and ICSE, from Class 1 to Class 10, with a focus on Maths, Science and English.</p></details>
+      <details><summary>How soon will someone contact me?</summary><p>A counsellor calls within one working day. For a faster reply, message us on WhatsApp.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>Vidyambh</b><br>Learning that begins well.</div>
+    <div>© <span id="yr"></span> Vidyambh. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var WA="910000000000"; // replace with your WhatsApp number (country code + number)
+  var cls=document.getElementById("cls");
+  for(var i=1;i<=10;i++){var o=document.createElement("option");o.value="Class "+i;o.textContent="Class "+i;cls.appendChild(o);}
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  var f=document.getElementById("f"),panel=document.querySelector(".panel");
+  function flag(el,bad){el.closest(".field").classList.toggle("bad",bad);return !bad;}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();
+    var ok=true;
+    ok=flag(f.cls,!f.cls.value)&&ok;
+    ok=flag(f.name,!f.name.value.trim())&&ok;
+    ok=flag(f.phone,!/^[6-9]\d{9}$/.test(f.phone.value.replace(/[\s-]/g,"")))&&ok;
+    if(!ok){f.querySelector(".bad input,.bad select").focus();return;}
+
+    var subs=[].map.call(f.querySelectorAll("[name=sub]:checked"),function(x){return x.value}).join(", ")||"Not specified";
+    var text="Hi Vidyambh, I'd like a free trial class.\n"+
+      "Parent: "+f.name.value.trim()+"\nMobile: "+f.phone.value.trim()+
+      "\nBoard: "+f.board.value+"\nClass: "+f.cls.value+
+      "\nSubjects: "+subs+"\nPreferred time: "+f.slot.value+
+      (f.msg.value.trim()?"\nNote: "+f.msg.value.trim():"");
+    document.getElementById("wa").href="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
+    document.getElementById("doneMsg").textContent="Thanks, "+f.name.value.trim().split(" ")[0]+". We'll call you to confirm the "+f.cls.value+" "+f.board.value+" trial.";
+    panel.classList.add("sent");
+    panel.scrollIntoView({behavior:"smooth",block:"center"});
+    // TODO: send the same data to your backend / Google Sheet / email service here.
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vidyambha — Joyful Neighborhood Learning</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <script>
+    // Apply warm editorial fallback palette ONLY when opened directly outside Antigravity
+    (function () {
+      var cs = getComputedStyle(document.documentElement);
+      if (!cs.getPropertyValue('--card').trim()) {
+        var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var vars = dark ? {
+          '--background': '#0e1320', '--content': '#0e1320', '--card': '#161d2f',
+          '--card-border': '#28334d', '--border': '#28334d',
+          '--foreground': '#f8fafc', '--muted-foreground': '#9aa8c4',
+          '--primary': '#f59e0b', '--primary-foreground': '#111827',
+          '--secondary': '#1f2940', '--secondary-foreground': '#fde68a',
+          '--accent': '#14b8a6', '--link': '#fbbf24',
+          '--success': '#10b981', '--warning': '#f59e0b', '--error': '#fb7185'
+        } : {
+          '--background': '#fffaf2', '--content': '#fffaf2', '--card': '#ffffff',
+          '--card-border': '#eadfcf', '--border': '#e2d4bf',
+          '--foreground': '#182230', '--muted-foreground': '#526071',
+          '--primary': '#0f766e', '--primary-foreground': '#ffffff',
+          '--secondary': '#fef3c7', '--secondary-foreground': '#92400e',
+          '--accent': '#ea580c', '--link': '#0f766e',
+          '--success': '#059669', '--warning': '#d97706', '--error': '#e11d48'
+        };
+        Object.keys(vars).forEach(function (k) { document.documentElement.style.setProperty(k, vars[k]); });
+      }
+    })();
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background-color: var(--background); color: var(--foreground); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Opaque theme-safe surfaces */
+    .opaque-header { background-color: var(--card); border-bottom: 1px solid var(--border); }
+    .opaque-card { background-color: var(--card); color: var(--foreground); }
+    .opaque-surface { background-color: var(--background); color: var(--foreground); }
+    .opaque-tint { background-color: var(--secondary); color: var(--secondary-foreground); }
+    .opaque-band {
+      background-color: var(--background);
+      background-image: linear-gradient(180deg, color-mix(in srgb, var(--card) 58%, var(--background)), color-mix(in srgb, var(--card) 58%, var(--background)));
+    }
+
+    /* Tactile creative textures & brand accents */
+    .dot-paper {
+      background-color: var(--background);
+      background-image:
+        radial-gradient(color-mix(in srgb, var(--border) 85%, transparent) 1.3px, transparent 1.3px),
+        radial-gradient(620px circle at 10% 10%, rgba(245, 158, 11, 0.14), transparent 60%),
+        radial-gradient(540px circle at 92% 20%, rgba(20, 184, 166, 0.14), transparent 58%);
+      background-size: 24px 24px, auto, auto;
+    }
+    .brand-gradient-text {
+      background: linear-gradient(100deg, #0d9488 0%, #f59e0b 52%, #ea580c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .brand-cta {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #115e59, 0 10px 24px rgba(15, 118, 110, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .brand-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #115e59, 0 14px 28px rgba(15, 118, 110, 0.28); }
+    .brand-cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #115e59; }
+
+    .marigold-cta {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #b45309, 0 10px 24px rgba(234, 88, 12, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .marigold-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 0 #b45309; }
+    .marigold-cta:active { transform: translateY(2px); box-shadow: 0 2px 0 #b45309; }
+
+    .tactile-card {
+      background-color: var(--card);
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 0 color-mix(in srgb, var(--border) 70%, transparent);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .tactile-card:hover {
+      transform: translateY(-4px);
+      border-color: #0d9488;
+      box-shadow: 0 8px 0 rgba(13, 148, 136, 0.22), 0 16px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .sticker-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+      border: 1.5px solid var(--card);
+    }
+    .tilt-l { transform: rotate(-2.5deg); }
+    .tilt-r { transform: rotate(2.5deg); }
+
+    /* Highlighted underline doodle */
+    .marker-underline {
+      position: relative;
+      display: inline-block;
+      z-index: 1;
+    }
+    .marker-underline::after {
+      content: "";
+      position: absolute;
+      left: -2px; right: -2px; bottom: 2px; height: 11px;
+      background: rgba(245, 158, 11, 0.36);
+      border-radius: 6px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    /* Infinite subject marquee */
+    .marquee-wrap { overflow: hidden; white-space: nowrap; }
+    .marquee-track { display: inline-flex; gap: 12px; animation: marqueeScroll 28s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    @keyframes floatSlow { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-7px) rotate(-1deg); } }
+    @keyframes floatSlowR { 0%, 100% { transform: translateY(0px) rotate(2deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    .float-l { animation: floatSlow 4.8s ease-in-out infinite; }
+    .float-r { animation: floatSlowR 5.3s ease-in-out 0.8s infinite; }
+
+    /* Solid pure-CSS modals */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; align-items: center; justify-content: center;
+      background-color: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 9999; padding: 12px;
+    }
+    .modal-overlay.modal-open { display: flex; }
+    .modal-card {
+      background-color: var(--card); color: var(--foreground); border: 1.5px solid var(--border);
+      opacity: 1; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; background-color: var(--card); color: var(--foreground); }
+    select, input, textarea { color: var(--foreground); }
+    select option { background-color: var(--card); color: var(--foreground); }
+    .hero-search-input { background-color: transparent !important; }
+
+    /* Whiteboard */
+    .sticky-note {
+      position: absolute; min-width: 138px; max-width: 210px; padding: 8px 10px 10px;
+      border-radius: 12px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18); cursor: grab; user-select: none; z-index: 12;
+    }
+    .sticky-note:active { cursor: grabbing; z-index: 25; }
+    .sticky-note textarea { width: 100%; background: transparent !important; border: none; outline: none; resize: none; font-size: 12px; line-height: 1.4; color: #1f2937; font-family: inherit; }
+    #ruler-overlay {
+      position: absolute; left: 44px; top: 84px; width: 270px; height: 52px; border-radius: 8px;
+      cursor: grab; user-select: none; z-index: 14; transform-origin: center center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); background-color: var(--card);
+    }
+    #ruler-overlay:active { cursor: grabbing; }
+    #board-canvas { touch-action: none; display: block; width: 100%; height: 100%; cursor: crosshair; }
+
+    /* FAQ Accordion */
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.24s ease; }
+    .faq-item[data-open="true"] .faq-body { grid-template-rows: 1fr; }
+    .faq-inner { overflow: hidden; }
+    .faq-chev { transition: transform 0.22s ease; }
+    .faq-item[data-open="true"] .faq-chev { transform: rotate(180deg); }
+
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-slide { animation: fadeSlide 0.24s ease-out; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+
+  <!-- GLOBAL STICKY HEADER -->
+  <header class="sticky top-0 z-40 opaque-header shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2.5">
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 shrink-0 text-left group">
+        <div class="w-10 h-10 rounded-2xl flex items-center justify-center shadow-sm transition group-hover:rotate-[-4deg]" style="background:linear-gradient(135deg,#0f766e 0%,#f59e0b 100%);color:#fff;">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <span class="font-extrabold text-base tracking-tight block text-[var(--foreground)]">Vidyambha</span>
+          <span class="hidden sm:block text-xs text-[var(--muted-foreground)] font-medium">Playful · Local · Low-Screen</span>
+        </div>
+      </button>
+
+      <!-- Mode Switcher -->
+      <div class="inline-flex rounded-2xl p-1 opaque-surface border border-[var(--border)] shrink-0" role="tablist" aria-label="App view">
+        <button id="mode-website" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition">Explore</button>
+        <button id="mode-portal" type="button" class="px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition">App Portal</button>
+      </div>
+
+      <!-- Location + CTA -->
+      <div class="flex items-center gap-2">
+        <button id="open-location-btn" type="button" class="flex items-center gap-1.5 rounded-xl border border-[var(--border)] opaque-surface hover:border-[#0d9488] px-2.5 py-1.5 text-xs font-semibold transition">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2.2" class="shrink-0">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span id="header-loc-label" class="max-w-[95px] sm:max-w-[180px] truncate">All India</span>
+          <span class="text-[var(--muted-foreground)]">▾</span>
+        </button>
+        <button id="open-demo-btn" type="button" class="hidden md:inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold marigold-cta">Free Sunday Demo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: CREATIVE EDITORIAL WEBSITE ==================== -->
+  <div id="view-home" class="fade-slide">
+
+    <!-- HERO: Dot-Grid Paper + Live Interactive Collage -->
+    <section class="dot-paper border-b border-[var(--border)] overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-14 sm:pt-14 sm:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] opaque-card text-xs font-bold shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full" style="background:#f59e0b"></span>
+            Hult Prize Venture · All 28 States &amp; 8 UTs
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight leading-[1.08] text-[var(--foreground)]">
+            Learning that feels<br />
+            like <span class="marker-underline">neighborhood magic</span>,<br />
+            <span class="brand-gradient-text">not screen fatigue.</span>
+          </h1>
+
+          <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed max-w-xl">
+            Vidyambha pairs curious primary &amp; secondary kids with <strong class="text-[var(--foreground)]">vetted, trained, salaried college mentors right in their district</strong>. Small weekly offline pods (4–8 kids), flexible Morning–Night doubt slots, and tactile math games.
+          </p>
+
+          <!-- Pill Search Bar -->
+          <form id="hero-search-form" class="p-2 rounded-2xl border-2 border-[var(--border)] opaque-card shadow-lg flex flex-col sm:flex-row gap-2 max-w-xl focus-within:border-[#0d9488] transition">
+            <div class="flex items-center gap-2.5 px-3 py-1.5 flex-1 min-w-0">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2.4" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="hero-loc-input" placeholder="Try Vadodara, Pune, Jaipur, Leh, or 390007..." class="hero-search-input w-full text-xs sm:text-sm font-medium outline-none text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold brand-cta shrink-0">Find Local Pods</button>
+          </form>
+
+          <!-- Action Pills -->
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="hero-open-board" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-[var(--border)] opaque-card hover:border-[#f59e0b] transition">Try Math Whiteboard →</button>
+            <button id="hero-open-parent" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 border-[var(--border)] opaque-card hover:border-[#059669] transition">Parent Progress View</button>
+            <button id="hero-apply-btn" type="button" class="px-3 py-2 text-xs sm:text-sm font-bold text-[#ea580c] hover:underline">Teach &amp; Earn Salary</button>
+          </div>
+        </div>
+
+        <!-- Right Interactive Hero Collage (Live Sliceable Pizza + Editorial Scene + Floating Stickers!) -->
+        <div class="lg:col-span-6 relative">
+          <!-- Floating Sticker Top Left -->
+          <div class="float-l hidden sm:flex sticker-badge absolute -top-4 left-2 z-20" style="background:#fef3c7;color:#92400e;">
+            <span>●</span> 4–8 Kids per Local Pod
+          </div>
+          <!-- Floating Sticker Bottom Right -->
+          <div class="float-r hidden sm:flex sticker-badge absolute -bottom-4 right-2 z-20" style="background:#dcfce7;color:#065f46;">
+            <span>✓</span> Verified College Mentors
+          </div>
+
+          <div class="rounded-3xl border-2 border-[var(--border)] opaque-card p-4 sm:p-5 shadow-2xl space-y-4">
+            <!-- Scene Illustration -->
+            <svg viewBox="0 0 560 280" class="w-full h-auto rounded-2xl block" role="img" aria-label="Sunlit neighborhood learning pod in India with college mentor and smiling kids">
+              <defs>
+                <linearGradient id="hBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ccfbf1"/><stop offset="50%" stop-color="#fef3c7"/><stop offset="100%" stop-color="#ffedd5"/>
+                </linearGradient>
+                <linearGradient id="hBoard" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f766e"/><stop offset="100%" stop-color="#134e4a"/>
+                </linearGradient>
+              </defs>
+              <rect width="560" height="280" rx="18" fill="url(#hBg)"/>
+              <!-- Decorative sun + clouds -->
+              <circle cx="58" cy="48" r="24" fill="#fbbf24" opacity="0.9"/>
+              <path d="M180,50 Q192,34 210,44 Q224,36 234,50 Z" fill="#ffffff" opacity="0.7"/>
+              <!-- Chalkboard -->
+              <rect x="200" y="24" width="324" height="142" rx="14" fill="url(#hBoard)" stroke="#92400e" stroke-width="7"/>
+              <text x="275" y="64" font-size="16" font-weight="800" fill="#fde68a" text-anchor="middle" font-family="sans-serif">TaRL Magic!</text>
+              <circle cx="275" cy="112" r="34" fill="#fef3c7" stroke="#fff" stroke-width="2.5"/>
+              <path d="M275,112 L275,78 A34,34 0 0,1 309,112 Z" fill="#f59e0b"/>
+              <path d="M275,112 L309,112 A34,34 0 0,1 275,146 Z" fill="#ea580c"/>
+              <line x1="241" y1="112" x2="309" y2="112" stroke="#fff" stroke-width="2"/>
+              <line x1="275" y1="78" x2="275" y2="146" stroke="#fff" stroke-width="2"/>
+              <line x1="348" y1="140" x2="490" y2="140" stroke="#fff" stroke-width="2.2"/>
+              <line x1="364" y1="150" x2="364" y2="48" stroke="#fff" stroke-width="2.2"/>
+              <polyline points="368,128 400,104 434,110 474,62" fill="none" stroke="#86efac" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="400" cy="104" r="5" fill="#fde047"/><circle cx="474" cy="62" r="5" fill="#fde047"/>
+              <!-- Bunting flags -->
+              <path d="M18,86 Q95,118 184,78" fill="none" stroke="#78350f" stroke-width="1.8"/>
+              <polygon points="48,92 64,95 54,112" fill="#ea580c"/>
+              <polygon points="84,99 100,100 92,118" fill="#0d9488"/>
+              <polygon points="120,97 136,93 130,113" fill="#f59e0b"/>
+              <!-- Characters -->
+              <circle cx="122" cy="158" r="26" fill="#c28e64"/>
+              <path d="M96,154 C99,122 145,122 148,154 C140,142 104,142 96,154 Z" fill="#1e293b"/>
+              <path d="M78,242 C78,194 166,194 166,242 Z" fill="#0f766e"/>
+              <circle cx="113" cy="158" r="2.5" fill="#1e293b"/><circle cx="131" cy="158" r="2.5" fill="#1e293b"/>
+              <path d="M114,169 Q122,176 130,169" fill="none" stroke="#7c2d12" stroke-width="2.4" stroke-linecap="round"/>
+
+              <circle cx="252" cy="184" r="21" fill="#b77f56"/>
+              <path d="M231,180 C234,156 270,156 273,180 C265,170 239,170 231,180 Z" fill="#0f172a"/>
+              <path d="M216,244 C216,208 288,208 288,244 Z" fill="#f59e0b"/>
+              <circle cx="245" cy="184" r="2" fill="#1e293b"/><circle cx="259" cy="184" r="2" fill="#1e293b"/>
+              <path d="M246,193 Q252,198 258,193" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+
+              <circle cx="352" cy="182" r="22" fill="#d09c72"/>
+              <path d="M329,182 C330,152 374,152 375,182 C368,166 336,166 329,182 Z" fill="#1e293b"/>
+              <circle cx="352" cy="156" r="7.5" fill="#1e293b"/>
+              <path d="M316,244 C316,206 388,206 388,244 Z" fill="#ea580c"/>
+              <circle cx="345" cy="182" r="2" fill="#1e293b"/><circle cx="359" cy="182" r="2" fill="#1e293b"/>
+              <path d="M346,191 Q352,196 358,191" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+
+              <circle cx="452" cy="186" r="21" fill="#a87049"/>
+              <path d="M431,182 C434,158 470,158 473,182 C464,172 440,172 431,182 Z" fill="#111827"/>
+              <path d="M416,244 C416,210 488,210 488,244 Z" fill="#4f46e5"/>
+              <circle cx="445" cy="186" r="2" fill="#1e293b"/><circle cx="459" cy="186" r="2" fill="#1e293b"/>
+              <path d="M446,194 Q452,199 458,194" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+
+              <!-- Wooden study table -->
+              <rect x="24" y="232" width="512" height="22" rx="8" fill="#b45309"/>
+              <rect x="42" y="254" width="476" height="26" fill="#92400e" opacity="0.22"/>
+              <rect x="150" y="224" width="60" height="12" rx="3" fill="#fff"/>
+              <rect x="280" y="222" width="70" height="14" rx="3" fill="#fef08a"/>
+              <polygon points="402,236 424,236 413,212" fill="#10b981"/>
+              <circle cx="478" cy="226" r="9" fill="#f43f5e"/>
+            </svg>
+
+            <!-- Live Mini Playground right in the Hero! -->
+            <div class="rounded-2xl border border-[var(--border)] opaque-surface p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+              <div class="flex items-center gap-3">
+                <svg id="hero-pizza-svg" width="68" height="68" viewBox="-40 -40 80 80" class="shrink-0 cursor-pointer" title="Tap to add a slice!"></svg>
+                <div class="text-xs space-y-1">
+                  <p class="font-bold text-[var(--foreground)]">Tap to play: Fraction Pizza</p>
+                  <p id="hero-pizza-label" class="font-mono font-bold text-[#ea580c]">3 / 8 slices = 37.5%</p>
+                  <p class="text-[var(--muted-foreground)]">Click the pizza to add slices</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between gap-2 sm:border-l sm:border-[var(--border)] sm:pl-3">
+                <div class="text-xs">
+                  <p class="font-bold text-[var(--foreground)]">Quick Math Roll</p>
+                  <p id="hero-dice-label" class="font-mono font-bold text-[#0f766e] text-sm mt-0.5">5 + 7 = ?</p>
+                </div>
+                <button id="hero-roll-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold marigold-cta shrink-0">Roll</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCROLLING SUBJECT & BENEFIT MARQUEE -->
+    <section class="border-b border-[var(--border)] py-3.5 overflow-hidden" style="background:linear-gradient(90deg,#0f766e 0%,#0d9488 50%,#115e59 100%);color:#ffffff;">
+      <div class="marquee-wrap">
+        <div class="marquee-track text-xs sm:text-sm font-bold tracking-wide">
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Visual Maths</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">No-Screen Science Labs</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">TaRL Level-Based Grouping</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Morning · Afternoon · Evening · Night</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Fixed-Salary Trained Mentors</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Dedicated Parent Portal</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Storytelling &amp; Spoken English</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Coding &amp; Logic Puzzles</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Visual Maths</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">No-Screen Science Labs</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">TaRL Level-Based Grouping</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Morning · Afternoon · Evening · Night</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Fixed-Salary Trained Mentors</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Dedicated Parent Portal</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Storytelling &amp; Spoken English</span>
+          <span class="px-3 py-1 rounded-full" style="background:rgba(255,255,255,0.16)">Coding &amp; Logic Puzzles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT METRIC CARDS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 -mt-0 pt-10 pb-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="tactile-card rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold tabular-nums" style="color:#0f766e">4–8</p><p class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mt-1">Kids per cozy micro-pod</p></div>
+        <div class="tactile-card rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold tabular-nums" style="color:#ea580c">₹500–700</p><p class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mt-1">Target monthly fee</p></div>
+        <div class="tactile-card rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold tabular-nums" style="color:#059669">Salary</p><p class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mt-1">Fixed pay for trained tutors</p></div>
+        <div class="tactile-card rounded-2xl p-5 text-center"><p class="text-3xl font-extrabold tabular-nums" style="color:#4f46e5">15 min</p><p class="text-xs sm:text-sm font-medium text-[var(--muted-foreground)] mt-1">Daily gentle screen cap</p></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE "A DAY WITH VIDYAMBHA" TIMELINE -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-6">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <span class="sticker-badge mx-auto" style="background:#ffedd5;color:#9a3412;">Flexible Rhythm</span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">A day with Vidyambha</h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Tap each window to see how kids learn on their own natural clock—never rushed, never exhausted.</p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" id="day-timeline-btns">
+        <button type="button" data-day="0" class="day-btn text-left p-4 rounded-2xl border-2 border-[#0d9488] opaque-card shadow-sm transition">
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color:#0d9488">Morning</span>
+          <p class="font-bold text-sm mt-1">6 AM – 12 PM</p>
+        </button>
+        <button type="button" data-day="1" class="day-btn text-left p-4 rounded-2xl border-2 border-[var(--border)] opaque-card transition">
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color:#d97706">Afternoon</span>
+          <p class="font-bold text-sm mt-1">12 PM – 4 PM</p>
+        </button>
+        <button type="button" data-day="2" class="day-btn text-left p-4 rounded-2xl border-2 border-[var(--border)] opaque-card transition">
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color:#ea580c">Evening</span>
+          <p class="font-bold text-sm mt-1">4 PM – 8 PM</p>
+        </button>
+        <button type="button" data-day="3" class="day-btn text-left p-4 rounded-2xl border-2 border-[var(--border)] opaque-card transition">
+          <span class="text-xs font-extrabold uppercase tracking-wider" style="color:#4f46e5">Night</span>
+          <p class="font-bold text-sm mt-1">8 PM – 11 PM</p>
+        </button>
+      </div>
+
+      <div id="day-detail-card" class="rounded-3xl border-2 border-[var(--border)] opaque-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center shadow-sm fade-slide">
+        <div class="md:col-span-7 space-y-3">
+          <span id="day-tag" class="inline-block text-xs font-bold px-3 py-1 rounded-full" style="background:#ccfbf1;color:#115e59;">Offline Micro-Pod</span>
+          <h3 id="day-title" class="text-xl sm:text-2xl font-extrabold">Sunday Morning Library Circle</h3>
+          <p id="day-desc" class="text-sm text-[var(--muted-foreground)] leading-relaxed">Kids gather in their own colony library with a verified local college mentor for hands-on fractions, paper folding, and laughter—zero screens needed.</p>
+          <button id="day-cta-btn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold brand-cta">Browse This Slot →</button>
+        </div>
+        <div class="md:col-span-5">
+          <div class="rounded-2xl border border-[var(--border)] opaque-surface p-5 space-y-2.5">
+            <p class="text-xs font-bold uppercase tracking-wider text-[var(--muted-foreground)]">What happens inside</p>
+            <ul id="day-points" class="space-y-2 text-xs sm:text-sm font-medium text-[var(--foreground)]"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 CONNECTED PORTALS BENTO -->
+    <section class="border-y border-[var(--border)] opaque-band py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+          <span class="sticker-badge mx-auto" style="background:#e0e7ff;color:#3730a3;">One Unified App</span>
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Three joyful portals, connected</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <button data-launch-role="student" class="launch-role-btn tactile-card text-left rounded-3xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-lg text-white" style="background:linear-gradient(135deg,#0f766e,#14b8a6);">S</div>
+            <div>
+              <h3 class="text-xl font-extrabold">Student Studio</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">Pick Morning–Night pods, send zero-judgment doubts, and play on the Math Whiteboard with Fraction Pizza, Ruler &amp; Dice.</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold" style="color:#0f766e">Launch Student View →</span>
+          </button>
+
+          <button data-launch-role="teacher" class="launch-role-btn tactile-card text-left rounded-3xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-lg text-white" style="background:linear-gradient(135deg,#f59e0b,#ea580c);">T</div>
+            <div>
+              <h3 class="text-xl font-extrabold">Teacher &amp; Training</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">Apply from any district, finish 4-step TaRL training, publish micro-pods, and preview the fixed monthly salary model.</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold" style="color:#ea580c">Launch Teacher View →</span>
+          </button>
+
+          <button data-launch-role="parent" class="launch-role-btn tactile-card text-left rounded-3xl p-6 space-y-4">
+            <div class="w-12 h-12 rounded-2xl flex items-center justify-center font-extrabold text-lg text-white" style="background:linear-gradient(135deg,#4f46e5,#6366f1);">P</div>
+            <div>
+              <h3 class="text-xl font-extrabold">Parent Progress Hub</h3>
+              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1.5 leading-relaxed">See offline vs. screen time charts, TaRL mastery growth, homework checklists, mentor notes, and exportable reports.</p>
+            </div>
+            <span class="inline-flex items-center gap-1 text-xs font-bold" style="color:#4f46e5">Launch Parent View →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON MATRIX -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-7">
+      <div class="text-center max-w-2xl mx-auto space-y-2">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Why families choose <span class="marker-underline">Vidyambha</span></h2>
+        <p class="text-sm text-[var(--muted-foreground)]">Built to sustain communities—not burn ad budgets.</p>
+      </div>
+      <div class="overflow-x-auto rounded-3xl border-2 border-[var(--border)] opaque-card shadow-sm">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[560px]">
+          <thead>
+            <tr class="border-b border-[var(--border)] opaque-surface">
+              <th class="p-4 font-bold text-[var(--muted-foreground)]">What Matters</th>
+              <th class="p-4 font-bold text-[var(--muted-foreground)]">Typical Online EdTech</th>
+              <th class="p-4 font-bold text-[var(--muted-foreground)]">Crowded Coaching</th>
+              <th class="p-4 font-extrabold" style="background:#fef3c7;color:#92400e;">Vidyambha (Phygital)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="p-4 font-semibold">Monthly Cost</td><td class="p-4 text-[var(--muted-foreground)]">High (ad spend)</td><td class="p-4 text-[var(--muted-foreground)]">High (rent + hype)</td><td class="p-4 font-bold" style="background:#fffbeb;color:#065f46;">₹500–₹700/mo (zero lease)</td></tr>
+            <tr><td class="p-4 font-semibold">Screen Time</td><td class="p-4 text-[var(--muted-foreground)]">Very high (fatigue)</td><td class="p-4 text-[var(--muted-foreground)]">Low</td><td class="p-4 font-bold" style="background:#fffbeb;color:#115e59;">Offline-first + 15m doubts</td></tr>
+            <tr><td class="p-4 font-semibold">Batch Size</td><td class="p-4 text-[var(--muted-foreground)]">Recorded / distant</td><td class="p-4 text-[var(--muted-foreground)]">40–60 students</td><td class="p-4 font-bold" style="background:#fffbeb;color:#115e59;">4–8 neighborhood kids</td></tr>
+            <tr><td class="p-4 font-semibold">Parent Transparency</td><td class="p-4 text-[var(--muted-foreground)]">Video watch hours</td><td class="p-4 text-[var(--muted-foreground)]">Exam marks only</td><td class="p-4 font-bold" style="background:#fffbeb;color:#115e59;">Full Parent Portal &amp; notes</td></tr>
+            <tr><td class="p-4 font-semibold">Mentor Compensation</td><td class="p-4 text-[var(--muted-foreground)]">Few star teachers</td><td class="p-4 text-[var(--muted-foreground)]">Limited roles</td><td class="p-4 font-bold" style="background:#fffbeb;color:#065f46;">Fixed monthly salary jobs</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PARTNERS -->
+    <section class="border-t border-[var(--border)] opaque-band py-12 sm:py-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="tactile-card rounded-3xl p-6 space-y-3"><span class="text-xs font-extrabold uppercase tracking-wider" style="color:#0f766e">Schools</span><h3 class="text-lg font-extrabold">After-School Remedial Partner</h3><p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Boost foundational TaRL reading &amp; math scores using idle rooms after school—zero hiring cost.</p><button data-partner="School Partnership" class="partner-cta text-xs font-bold text-[#0f766e] hover:underline">Partner your school →</button></div>
+        <div class="tactile-card rounded-3xl p-6 space-y-3"><span class="text-xs font-extrabold uppercase tracking-wider" style="color:#ea580c">Societies &amp; Libraries</span><h3 class="text-lg font-extrabold">Free Sunday Demo Hour</h3><p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Host a joyful 60-min no-screen meetup downstairs so parents see real learning in person.</p><button data-partner="Society / Library Hub" class="partner-cta text-xs font-bold text-[#ea580c] hover:underline">Host a Sunday demo →</button></div>
+        <div class="tactile-card rounded-3xl p-6 space-y-3"><span class="text-xs font-extrabold uppercase tracking-wider" style="color:#4f46e5">Colleges</span><h3 class="text-lg font-extrabold">Campus Mentor Chapters</h3><p class="text-xs sm:text-sm text-[var(--muted-foreground)]">Give college students trained, salaried local teaching experience and leadership credentials.</p><button data-partner="College Campus Chapter" class="partner-cta text-xs font-bold text-[#4f46e5] hover:underline">Start a chapter →</button></div>
+      </div>
+    </section>
+
+    <!-- SEARCHABLE FAQs -->
+    <section class="border-t border-[var(--border)] opaque-card py-12 sm:py-16">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 space-y-6">
+        <div class="text-center space-y-2">
+          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Got questions? We've got answers.</h2>
+          <p class="text-sm text-[var(--muted-foreground)]">Filter by role or search instantly.</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center justify-between">
+          <div class="flex flex-wrap gap-1.5">
+            <button data-faq-cat="All" class="faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">All</button>
+            <button data-faq-cat="Parents" class="faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold border border-[var(--border)] opaque-surface">Parents &amp; Kids</button>
+            <button data-faq-cat="Pricing" class="faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold border border-[var(--border)] opaque-surface">Pricing &amp; Safety</button>
+            <button data-faq-cat="Teachers" class="faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold border border-[var(--border)] opaque-surface">Teachers</button>
+            <button data-faq-cat="Schools" class="faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold border border-[var(--border)] opaque-surface">Schools &amp; Tech</button>
+          </div>
+          <input id="faq-search" placeholder="Search FAQs..." class="px-3.5 py-2 rounded-xl text-xs border border-[var(--border)] opaque-surface sm:w-52 outline-none focus:border-[#0d9488]" />
+        </div>
+        <div id="faq-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- FUN CTA BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="rounded-3xl p-8 sm:p-12 text-center space-y-5 shadow-xl" style="background:linear-gradient(125deg,#0f766e 0%,#115e59 55%,#1e293b 100%);color:#ffffff;">
+        <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">Bring joyful learning to your neighborhood</h2>
+        <p class="text-sm sm:text-base max-w-xl mx-auto" style="color:#ccfbf1;">Join a free No-Screen Sunday Demo as a parent, or apply as a trained, salaried local college mentor.</p>
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="cta-demo-btn" type="button" class="px-6 py-3 rounded-xl text-sm font-bold marigold-cta">Book Free Sunday Demo</button>
+          <button id="cta-portal-btn" type="button" class="px-6 py-3 rounded-xl text-sm font-bold border-2 border-white/40 hover:bg-white/10 transition">Open App Portal</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-[var(--border)] opaque-band py-8 text-center text-xs text-[var(--muted-foreground)] space-y-1.5 px-4">
+      <p class="font-extrabold text-[var(--foreground)] text-sm">Vidyambha</p>
+      <p>Hult Prize Venture · All 28 States &amp; 8 UTs · Built for calm, affordable, neighborhood-first learning.</p>
+    </footer>
+  </div>
+
+  <!-- ==================== VIEW 2: UNIFIED APP PORTAL ==================== -->
+  <div id="view-portal" class="hidden fade-slide">
+    <div class="border-b border-[var(--border)] opaque-card">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="back-to-website-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface hover:border-[#0d9488]">← Explore</button>
+          <div class="inline-flex rounded-xl p-1 opaque-surface border border-[var(--border)]" role="group" aria-label="Role login view">
+            <button id="role-student" type="button" class="px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Student</button>
+            <button id="role-teacher" type="button" class="px-3 py-1 rounded-lg text-xs font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Teacher</button>
+            <button id="role-parent" type="button" class="px-3 py-1 rounded-lg text-xs font-bold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">Parent</button>
+          </div>
+        </div>
+        <div class="flex items-center gap-2"><button id="admin-parent-open-btn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface">Create parent account</button><button id="auth-open-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface">Sign in</button></div>
+        <div class="overflow-x-auto no-scrollbar max-w-full">
+          <nav class="flex items-center gap-1 whitespace-nowrap">
+            <button data-tab="slots" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold opaque-tint">Local Pods</button>
+            <button data-tab="board" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)]">Math Whiteboard</button>
+            <button data-tab="doubts" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)]">Doubts &amp; Mentors</button>
+            <button data-tab="bookings" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)] inline-flex items-center gap-1.5">My Pods <span id="booking-count" class="px-1.5 py-0.5 rounded-full text-xs bg-[var(--primary)] text-[var(--primary-foreground)] leading-none">1</span></button>
+            <button data-tab="apply" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)]">Apply &amp; Training</button>
+            <button data-tab="teacher" id="teacher-tab-btn" class="hidden nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)]">Pods &amp; Salary</button>
+            <button data-tab="parent" id="parent-tab-btn" class="nav-tab px-3 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)]">Parent Portal</button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-4">
+      <section class="rounded-2xl border border-[var(--border)] opaque-card p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2"><h2 id="locality-headline" class="text-sm sm:text-base font-extrabold">Pan-India Neighborhood Learning Pods</h2><span class="text-xs px-2 py-0.5 rounded-full font-bold" style="background:#dcfce7;color:#065f46;">Offline-First</span></div>
+          <p id="mood-tip" class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Choose Morning, Afternoon, Evening, or Night slots with trained local mentors.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-mood="fresh" class="mood-btn px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] opaque-surface">Fresh</button>
+          <button data-mood="curious" class="mood-btn px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] opaque-surface">Curious</button>
+          <button data-mood="stuck" class="mood-btn px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] opaque-surface">A bit stuck</button>
+          <button data-mood="tired" class="mood-btn px-2.5 py-1 rounded-full text-xs font-medium border border-[var(--border)] opaque-surface">Low energy</button>
+        </div>
+      </section>
+
+      <!-- TAB: LOCAL PODS -->
+      <section id="panel-slots" class="tab-panel space-y-4 fade-slide">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <button data-tod="Morning" class="tod-card text-left p-3.5 rounded-2xl border-2 border-[var(--border)] opaque-card"><div class="flex justify-between"><span class="text-sm font-bold">Morning</span><span class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold" data-tod-count="Morning">0</span></div><p class="text-xs text-[var(--muted-foreground)] mt-1">6 AM – 12 PM</p></button>
+          <button data-tod="Afternoon" class="tod-card text-left p-3.5 rounded-2xl border-2 border-[var(--border)] opaque-card"><div class="flex justify-between"><span class="text-sm font-bold">Afternoon</span><span class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold" data-tod-count="Afternoon">0</span></div><p class="text-xs text-[var(--muted-foreground)] mt-1">12 PM – 4 PM</p></button>
+          <button data-tod="Evening" class="tod-card text-left p-3.5 rounded-2xl border-2 border-[var(--border)] opaque-card"><div class="flex justify-between"><span class="text-sm font-bold">Evening</span><span class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold" data-tod-count="Evening">0</span></div><p class="text-xs text-[var(--muted-foreground)] mt-1">4 PM – 8 PM</p></button>
+          <button data-tod="Night" class="tod-card text-left p-3.5 rounded-2xl border-2 border-[var(--border)] opaque-card"><div class="flex justify-between"><span class="text-sm font-bold">Night</span><span class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold" data-tod-count="Night">0</span></div><p class="text-xs text-[var(--muted-foreground)] mt-1">8 PM – 11 PM</p></button>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="show-all-tod" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">All Times</button>
+            <select id="filter-subject" class="px-2.5 py-1.5 rounded-xl text-xs border border-[var(--border)] opaque-card"><option value="All">All Subjects</option><option>Maths</option><option>Science</option><option>English</option><option>Coding</option></select>
+            <select id="filter-mode" class="px-2.5 py-1.5 rounded-xl text-xs border border-[var(--border)] opaque-card"><option value="All">All Modes</option><option>Offline-First</option><option>Hybrid</option><option>Short Online Doubt</option></select>
+            <button id="toggle-all-india-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] opaque-card">Show All India</button>
+          </div>
+          <span id="slot-results-label" class="text-xs text-[var(--muted-foreground)]"></span>
+        </div>
+        <div id="slots-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- TAB: MATH WHITEBOARD -->
+      <section id="panel-board" class="tab-panel hidden space-y-3 fade-slide">
+        <div class="rounded-2xl border border-[var(--border)] opaque-card p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div><p id="board-session-title" class="text-sm font-extrabold">Visual Fractions &amp; Fun Puzzles</p><p id="board-session-meta" class="text-xs text-[var(--muted-foreground)]">Low-Screen Companion Whiteboard</p></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[var(--border)] opaque-surface text-xs"><span id="timer-display" class="font-mono font-bold tabular-nums">15:00</span><button id="timer-toggle" class="text-[var(--primary)] font-bold">Start</button><button id="timer-mode" class="text-[var(--muted-foreground)]">5m Break</button></div>
+            <button id="takeaway-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold opaque-tint border border-[var(--border)]">No-Screen Takeaway</button>
+          </div>
+        </div>
+        <div id="activity-banner" class="hidden rounded-xl border border-[#f59e0b] opaque-tint px-4 py-2.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+          <span><strong id="activity-label" class="mr-1">Fun Prompt:</strong><span id="activity-text"></span></span><button id="activity-close" class="text-xs font-bold shrink-0">Dismiss</button>
+        </div>
+        <div class="rounded-2xl border-2 border-[var(--border)] opaque-card overflow-hidden">
+          <div class="p-2.5 border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button data-tool="pen" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Pen</button>
+              <button data-tool="highlighter" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Highlighter</button>
+              <button data-tool="eraser" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Eraser</button>
+              <button data-tool="line" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Line</button>
+              <button data-tool="rect" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Rect</button>
+              <button data-tool="circle" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Circle</button>
+              <button data-tool="triangle" class="tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Triangle</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <div class="flex gap-1.5">
+                <button data-color="#0f766e" class="color-btn w-5 h-5 rounded-full border-2 border-[var(--foreground)]" style="background:#0f766e"></button>
+                <button data-color="#ea580c" class="color-btn w-5 h-5 rounded-full border border-[var(--border)]" style="background:#ea580c"></button>
+                <button data-color="#f59e0b" class="color-btn w-5 h-5 rounded-full border border-[var(--border)]" style="background:#f59e0b"></button>
+                <button data-color="#4f46e5" class="color-btn w-5 h-5 rounded-full border border-[var(--border)]" style="background:#4f46e5"></button>
+                <button data-color="auto" class="color-btn w-5 h-5 rounded-full border border-[var(--border)]" style="background:linear-gradient(135deg,#111827 50%,#f3f4f6 50%)"></button>
+              </div>
+              <input id="brush-size" type="range" min="2" max="18" value="4" class="w-16 accent-[var(--primary)]" />
+            </div>
+          </div>
+          <div class="px-2.5 py-2 border-b border-[var(--border)] opaque-surface flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap gap-1.5">
+              <button id="axes-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">+ X/Y Axes</button>
+              <button id="numberline-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">+ Number Line</button>
+              <button id="ruler-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Ruler</button>
+              <button id="fraction-toggle-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Fraction Pizza</button>
+              <button id="dice-toggle-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Math Dice</button>
+              <button id="add-sticky-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">+ Note</button>
+              <button data-tool="stamp" class="tool-btn px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Stickers</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <select id="board-bg" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] opaque-card"><option value="grid" selected>Math Grid</option><option value="dots">Dot Grid</option><option value="lines">Notebook</option><option value="plain">Plain</option></select>
+              <button id="undo-btn" class="px-2 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Undo</button>
+              <button id="clear-btn" class="px-2 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-card">Clear</button>
+              <button id="save-btn" class="px-2.5 py-1 rounded-lg text-xs font-bold opaque-tint border border-[var(--border)]">Save PNG</button>
+            </div>
+          </div>
+          <div id="sticker-bar" class="hidden px-3 py-1.5 border-b border-[var(--border)] opaque-tint flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold">Tap board to stamp:</span>
+            <button data-emoji="⭐" class="sticker-choice px-2 py-0.5 rounded-lg opaque-card border border-[var(--primary)]">⭐ Star</button>
+            <button data-emoji="💡" class="sticker-choice px-2 py-0.5 rounded-lg opaque-card border border-[var(--border)]">💡 Idea</button>
+            <button data-emoji="✅" class="sticker-choice px-2 py-0.5 rounded-lg opaque-card border border-[var(--border)]">✅ Correct</button>
+            <button data-emoji="❓" class="sticker-choice px-2 py-0.5 rounded-lg opaque-card border border-[var(--border)]">❓ Doubt</button>
+            <button data-emoji="🚀" class="sticker-choice px-2 py-0.5 rounded-lg opaque-card border border-[var(--border)]">🚀 Nice!</button>
+          </div>
+          <div id="board-wrapper" class="relative w-full h-[380px] sm:h-[440px] overflow-hidden opaque-surface">
+            <canvas id="board-canvas"></canvas>
+            <div id="sticky-layer" class="absolute inset-0 pointer-events-none"></div>
+            <div id="ruler-overlay" class="hidden border-2 border-[#0d9488] px-2 pt-1 pb-1.5">
+              <div class="flex justify-between text-xs mb-0.5"><span class="font-bold text-[var(--muted-foreground)]">Ruler</span><div class="flex gap-1"><button type="button" id="ruler-rot-l" class="px-1.5 rounded border border-[var(--border)]">↺</button><button type="button" id="ruler-rot-r" class="px-1.5 rounded border border-[var(--border)]">↻</button><button type="button" id="ruler-close" class="px-1.5 rounded">✕</button></div></div>
+              <svg id="ruler-svg" width="100%" height="20" viewBox="0 0 260 20"></svg>
+            </div>
+            <div id="reaction-float" class="pointer-events-none absolute top-3 right-3 text-xs font-bold px-3 py-1 rounded-full opaque-card border border-[var(--border)] opacity-0 transition-opacity duration-300 z-20"></div>
+          </div>
+          <div id="math-widgets-drawer" class="hidden border-t border-[var(--border)] opaque-surface p-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div id="fraction-widget" class="hidden rounded-xl border border-[var(--border)] opaque-card p-3.5 flex flex-wrap items-center gap-4">
+              <svg id="fraction-svg" width="104" height="104" viewBox="-60 -60 120 120" class="shrink-0"></svg>
+              <div class="flex-1 min-w-[150px] space-y-2">
+                <div class="flex justify-between"><h3 class="text-sm font-bold">Fraction Pizza</h3><span id="fraction-readout" class="text-xs font-mono font-bold text-[#ea580c]">3 / 8</span></div>
+                <div class="grid grid-cols-2 gap-2 text-xs"><label>Shaded <input id="frac-num" type="range" min="0" max="8" value="3" class="w-full accent-[var(--primary)]" /></label><label>Slices <input id="frac-den" type="range" min="2" max="12" value="8" class="w-full accent-[var(--primary)]" /></label></div>
+                <button id="stamp-fraction-btn" class="w-full py-1.5 rounded-lg text-xs font-bold brand-cta">Stamp onto Board</button>
+              </div>
+            </div>
+            <div id="dice-widget" class="hidden rounded-xl border border-[var(--border)] opaque-card p-3.5 space-y-2.5">
+              <div class="flex justify-between items-center"><h3 class="text-sm font-bold">Fun Math Dice</h3><button id="roll-dice-btn" class="px-3 py-1 rounded-lg text-xs font-bold marigold-cta">Roll</button></div>
+              <div class="flex items-center gap-2.5">
+                <div id="die-1" class="w-11 h-11 rounded-xl border-2 border-[#0d9488] opaque-surface flex items-center justify-center text-lg font-extrabold">4</div>
+                <span id="dice-op" class="font-bold text-[var(--muted-foreground)]">+</span>
+                <div id="die-2" class="w-11 h-11 rounded-xl border-2 border-[#ea580c] opaque-surface flex items-center justify-center text-lg font-extrabold">6</div>
+                <span class="font-bold text-[var(--muted-foreground)]">=</span>
+                <div id="dice-ans" class="min-w-[44px] h-11 px-2 rounded-xl border border-dashed border-[var(--border)] opaque-tint flex items-center justify-center text-lg font-extrabold">?</div>
+              </div>
+              <div class="flex justify-between items-center text-xs"><div class="flex gap-1.5"><button data-op="+" class="op-btn px-2 py-0.5 rounded border border-[var(--primary)] opaque-tint font-bold">+</button><button data-op="−" class="op-btn px-2 py-0.5 rounded border border-[var(--border)] font-bold">−</button><button data-op="×" class="op-btn px-2 py-0.5 rounded border border-[var(--border)] font-bold">×</button></div><div class="flex gap-2"><button id="reveal-dice-btn" class="text-[var(--primary)] font-bold">Answer</button><button id="dice-to-note-btn" class="px-2 py-0.5 rounded border border-[var(--border)] font-bold">Send to Note</button></div></div>
+            </div>
+          </div>
+          <div class="px-3 py-2 border-t border-[var(--border)] flex flex-wrap justify-between gap-2 text-xs">
+            <div class="flex flex-wrap gap-1.5"><span class="text-[var(--muted-foreground)] font-medium">Quiet signal:</span><button data-stamp="Got it!" class="stamp-btn px-2.5 py-1 rounded-full border border-[var(--border)] opaque-surface font-medium">Got it!</button><button data-stamp="Go slower please" class="stamp-btn px-2.5 py-1 rounded-full border border-[var(--border)] opaque-surface font-medium">Go slower</button><button data-stamp="I have a doubt" class="stamp-btn px-2.5 py-1 rounded-full border border-[var(--border)] opaque-surface font-medium">I have a doubt</button></div>
+            <button id="prompt-btn" class="px-3 py-1 rounded-full font-bold opaque-tint border border-[var(--border)]">Fun Activity Idea</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: DOUBTS -->
+      <section id="panel-doubts" class="tab-panel hidden fade-slide">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3">
+            <h3 class="text-base font-extrabold">Ask a Doubt — Zero Judgment</h3>
+            <form id="doubt-form" class="space-y-3">
+              <div class="grid grid-cols-2 gap-2.5"><select id="doubt-subject" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Maths</option><option>Science</option><option>English</option><option>Coding</option></select><select id="doubt-tod" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Morning</option><option>Afternoon</option><option selected>Evening</option><option>Night</option></select></div>
+              <input id="doubt-topic" required placeholder="Topic (e.g., Fractions, Ohm's Law)" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+              <textarea id="doubt-text" rows="3" required placeholder="Where did you get stuck?" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold brand-cta">Send Doubt to Mentors</button>
+            </form>
+          </div>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3"><div class="flex justify-between"><h3 class="text-base font-extrabold">Active Doubt Queue</h3><span id="doubt-count" class="text-xs text-[var(--muted-foreground)]"></span></div><div id="doubts-list" class="space-y-2.5"></div></div>
+            <div class="rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3"><h3 class="text-base font-extrabold">Verified Local Mentors</h3><div id="mentors-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: MY PODS -->
+      <section id="panel-bookings" class="tab-panel hidden space-y-3.5 fade-slide">
+        <div class="flex justify-between items-center"><h2 class="text-base font-extrabold">My Learning Pods</h2><span class="text-xs px-2.5 py-1 rounded-full opaque-tint border border-[var(--border)] font-bold">Parent Progress Linked</span></div>
+        <div id="bookings-list" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- TAB: APPLY & TRAINING -->
+      <section id="panel-apply" class="tab-panel hidden fade-slide">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3">
+            <h3 class="text-base font-extrabold">Apply to Teach (Fixed Salary)</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">Pass vetting &amp; 4-step TaRL training to lead paid local pods.</p>
+            <form id="apply-form" class="space-y-2.5">
+              <input id="app-name" required placeholder="Full name" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+              <div class="grid grid-cols-2 gap-2"><input id="app-college" required placeholder="College name" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /><input id="app-state" required list="india-states-datalist" placeholder="State" value="Gujarat" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /></div>
+              <div class="grid grid-cols-2 gap-2"><input id="app-city" required placeholder="District / City" value="Vadodara" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /><input id="app-area" required placeholder="Locality / PIN" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /></div>
+              <div class="grid grid-cols-2 gap-2"><select id="app-interest" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Maths</option><option>Science</option><option>English</option><option>Coding</option></select><select id="app-exp" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option value="Beginner">0–6 mo (New)</option><option value="Intermediate" selected>6–18 mo Tutoring</option><option value="Experienced">18+ mo Teaching</option></select></div>
+              <textarea id="app-bio" rows="2" required placeholder="Why do you enjoy teaching younger kids?" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold marigold-cta">Submit Application</button>
+            </form>
+          </div>
+          <div class="lg:col-span-7 space-y-4">
+            <div class="rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><div class="flex justify-between items-center"><h3 class="text-sm font-extrabold">Vetting Queue</h3><select id="vet-filter" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option value="All">All</option><option>Applied</option><option>In Training</option><option>Verified</option></select></div><div id="applicants-list" class="space-y-2"></div></div>
+            <div class="rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><div class="flex justify-between text-xs"><h3 class="text-sm font-extrabold">Training Academy</h3><span id="training-progress-label" class="font-bold tabular-nums">50%</span></div><div class="w-full h-2.5 rounded-full opaque-surface border border-[var(--border)] overflow-hidden"><div id="training-progress-bar" class="h-full bg-[var(--success)] transition-all duration-300" style="width:50%"></div></div><div id="training-modules-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: TEACHER PODS & SALARY -->
+      <section id="panel-teacher" class="tab-panel hidden space-y-4 fade-slide">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Active Pods</p><p id="t-stat-pods" class="text-2xl font-extrabold mt-1 tabular-nums">0</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Monthly Revenue</p><p id="t-stat-rev" class="text-2xl font-extrabold mt-1 tabular-nums">₹0</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Trainer Salary</p><p id="t-stat-pay" class="text-2xl font-extrabold mt-1 tabular-nums text-[var(--success)]">₹0</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Ops Balance</p><p id="t-stat-margin" class="text-2xl font-extrabold mt-1 tabular-nums">₹0</p></div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3">
+          <h3 class="text-base font-extrabold">Publish a Hyperlocal Micro-Pod</h3>
+          <form id="teacher-slot-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            <input id="ts-title" required placeholder="Pod title" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <input id="ts-state" required list="india-states-datalist" placeholder="State" value="Gujarat" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <input id="ts-city" required placeholder="District / City" value="Vadodara" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <input id="ts-area" required placeholder="Locality / PIN" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <input id="ts-hub" required placeholder="Meetup hub" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <select id="ts-subject" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Maths</option><option>Science</option><option>English</option><option>Coding</option></select>
+            <select id="ts-mode" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Offline-First</option><option>Hybrid</option><option>Short Online Doubt</option></select>
+            <select id="ts-tod" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"><option>Morning</option><option>Afternoon</option><option selected>Evening</option><option>Night</option></select>
+            <input id="ts-time" required placeholder="Time (e.g., Sat 5:30 PM)" class="px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+            <button type="submit" class="sm:col-span-2 lg:col-span-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold brand-cta">Publish Local Pod</button>
+          </form>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] opaque-card p-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+          <div class="lg:col-span-6 space-y-3 text-xs sm:text-sm">
+            <h3 class="text-base font-extrabold">Fixed Salary Sustainability Model</h3>
+            <label class="block space-y-1"><div class="flex justify-between"><span>Monthly fee / student</span><strong id="ec-fee-lbl" class="text-[var(--primary)]">₹600</strong></div><input id="ec-fee" type="range" min="300" max="1200" step="50" value="600" class="w-full accent-[var(--primary)]" /></label>
+            <label class="block space-y-1"><div class="flex justify-between"><span>Students / pod</span><strong id="ec-size-lbl" class="text-[var(--primary)]">6</strong></div><input id="ec-size" type="range" min="4" max="10" step="1" value="6" class="w-full accent-[var(--primary)]" /></label>
+            <label class="block space-y-1"><div class="flex justify-between"><span>Pods / trainer</span><strong id="ec-batches-lbl" class="text-[var(--primary)]">3</strong></div><input id="ec-batches" type="range" min="1" max="5" step="1" value="3" class="w-full accent-[var(--primary)]" /></label>
+            <label class="block space-y-1"><div class="flex justify-between"><span>Fixed monthly salary</span><strong id="ec-sal-lbl" class="text-[var(--success)]">₹7,500</strong></div><input id="ec-sal" type="range" min="2500" max="15000" step="500" value="7500" class="w-full accent-[var(--primary)]" /></label>
+          </div>
+          <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-[var(--border)] opaque-surface p-3.5"><p class="text-xs text-[var(--muted-foreground)]">Gross Revenue / mo</p><p id="ec-rev" class="text-xl font-extrabold tabular-nums mt-1">₹10,800</p></div>
+            <div class="rounded-xl border-2 border-[var(--success)] opaque-surface p-3.5"><p class="text-xs text-[var(--muted-foreground)]">Trainer Salary</p><p id="ec-pay" class="text-xl font-extrabold text-[var(--success)] tabular-nums mt-1">₹7,500</p></div>
+            <div class="rounded-xl border border-[var(--border)] opaque-surface p-3.5"><p class="text-xs text-[var(--muted-foreground)]">Ops Balance</p><p id="ec-margin" class="text-xl font-extrabold tabular-nums mt-1">₹3,300</p></div>
+            <div class="rounded-xl border border-[var(--border)] opaque-surface p-3.5"><p class="text-xs text-[var(--muted-foreground)]">Students Helped</p><p id="ec-kids" class="text-xl font-extrabold text-[var(--primary)] tabular-nums mt-1">18</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: PARENT PORTAL -->
+      <section id="panel-parent" class="tab-panel hidden space-y-4 fade-slide">
+        <div class="rounded-2xl border border-[var(--border)] opaque-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div><div class="flex flex-wrap items-center gap-2"><h2 class="text-base font-extrabold">Parent Portal — Child Progress</h2><span class="text-xs px-2 py-0.5 rounded-full font-bold" style="background:#dcfce7;color:#065f46;">Parent OTP</span></div><p class="text-xs text-[var(--muted-foreground)]">Outcomes, homework, offline vs. screen time, and mentor notes.</p></div>
+          <div class="flex flex-wrap gap-2"><select id="parent-child-select" class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface"><option value="aarav">Aarav · Grade 7</option><option value="riya">Riya · Grade 5</option></select><button id="parent-export-btn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-bold brand-cta">Download Report</button></div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Outcome Score</p><p id="p-kpi-score" class="text-2xl font-extrabold mt-1 text-[var(--primary)] tabular-nums">82%</p><p id="p-kpi-gain" class="text-xs text-[var(--success)] font-bold">+18% vs baseline</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Weekly Time</p><p id="p-kpi-time" class="text-2xl font-extrabold mt-1 tabular-nums">132 min</p><p id="p-kpi-split" class="text-xs text-[var(--muted-foreground)]">90m offline · 42m online</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Homework</p><p id="p-kpi-hw" class="text-2xl font-extrabold mt-1 tabular-nums">3 / 4</p><p class="text-xs text-[var(--muted-foreground)]">Home checked</p></div>
+          <div class="tactile-card rounded-2xl p-4"><p class="text-xs text-[var(--muted-foreground)]">Attendance</p><p id="p-kpi-att" class="text-2xl font-extrabold mt-1 text-[var(--success)] tabular-nums">92%</p><p id="p-kpi-att-sub" class="text-xs text-[var(--muted-foreground)]">11 / 12 verified</p></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><div class="flex justify-between text-xs"><h3 class="text-sm font-extrabold">Offline vs. Screen Time</h3><span class="text-[var(--muted-foreground)]">Green: Offline · Teal: Online</span></div><svg id="parent-time-chart" viewBox="0 0 360 155" class="w-full h-auto block"></svg></div>
+          <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><h3 class="text-sm font-extrabold">Learning Outcomes (TaRL)</h3><div id="parent-outcomes-list" class="space-y-3"></div></div>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><div class="flex justify-between items-center"><h3 class="text-sm font-extrabold">Homework &amp; Practice</h3><span id="p-hw-badge" class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold">0 pending</span></div><div id="parent-hw-list" class="space-y-2"></div></div>
+          <div class="lg:col-span-6 rounded-2xl border border-[var(--border)] opaque-card p-4 space-y-2.5"><div class="flex justify-between items-center"><h3 class="text-sm font-extrabold">Session Log &amp; Notes</h3><button id="parent-msg-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold border border-[var(--border)] opaque-surface">Message Mentor</button></div><div id="parent-sessions-list" class="space-y-2"></div></div>
+        </div>
+        <div class="rounded-2xl border border-[var(--border)] opaque-card p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex-1 space-y-1"><div class="flex justify-between max-w-sm text-xs"><span class="font-bold">Daily Screen-Time Cap</span><strong id="p-cap-label" class="text-[var(--primary)]">20 min / day</strong></div><input id="parent-screen-cap" type="range" min="15" max="60" step="5" value="20" class="w-full max-w-sm accent-[var(--primary)]" /></div>
+          <div class="flex flex-wrap gap-2 text-xs font-medium"><label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border)] opaque-surface"><input id="parent-wa-summary" type="checkbox" checked class="accent-[var(--primary)]" /> Weekly WhatsApp Summary</label><label class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-[var(--border)] opaque-surface"><input id="parent-checkin-alerts" type="checkbox" checked class="accent-[var(--primary)]" /> Offline Check-in Alerts</label></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- LOCATION PICKER MODAL (OFFICIAL SURVEY OF INDIA + BHARATMAPS + 28 STATES & 8 UTs) -->
+  <datalist id="india-states-datalist"></datalist>
+  <div id="location-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="loc-modal-title">
+    <div class="w-full max-w-2xl rounded-2xl modal-card shadow-2xl">
+      <div class="px-4 py-3 border-b border-[var(--border)] opaque-card flex items-center justify-between gap-2 shrink-0">
+        <div><h2 id="loc-modal-title" class="text-sm sm:text-base font-extrabold">Choose Any State, District or PIN</h2><p class="text-xs text-[var(--muted-foreground)]">28 States &amp; 8 Union Territories · Official Survey of India map links</p></div>
+        <button id="close-location-btn" type="button" class="px-2.5 py-1 rounded-lg text-xs border border-[var(--border)] opaque-surface">✕</button>
+      </div>
+      <div class="p-4 modal-body grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-6 space-y-3">
+          <div class="flex gap-1.5"><input id="loc-search" placeholder="Search Pune, Leh, 390007..." class="flex-1 min-w-0 px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /><button id="loc-gps-btn" type="button" class="px-2.5 py-2 rounded-lg text-xs font-bold border border-[var(--border)] opaque-tint">GPS</button></div>
+          <div class="grid grid-cols-2 gap-2"><select id="loc-state" class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface"></select><input id="loc-district" list="india-districts-datalist" placeholder="Any district..." class="px-2.5 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" /><datalist id="india-districts-datalist"></datalist></div>
+          <input id="loc-area" placeholder="Locality / Village / PIN (optional)" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+          <div><div class="flex justify-between text-xs mb-1"><span class="text-[var(--muted-foreground)]">Meetup Radius</span><strong id="loc-radius-label" class="text-[var(--primary)]">5 km</strong></div><input id="loc-radius" type="range" min="2" max="25" value="5" class="w-full accent-[var(--primary)]" /></div>
+          <div class="flex gap-2"><button id="apply-location-btn" type="button" class="flex-1 py-2 rounded-xl text-xs font-bold brand-cta">Apply Location</button><button id="reset-all-india-btn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface">All India</button></div>
+        </div>
+        <div class="md:col-span-6 rounded-xl border border-[var(--border)] opaque-surface p-3.5 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between"><span class="text-xs font-extrabold">Official Map Compliance</span><span class="text-xs px-2 py-0.5 rounded-full font-bold" style="background:#dcfce7;color:#065f46;">Govt. Standard</span></div>
+            <div class="grid gap-1.5 text-xs font-semibold">
+              <a href="https://onlinemaps.surveyofindia.gov.in/" target="_blank" rel="noopener" class="flex justify-between px-3 py-2 rounded-lg border border-[var(--border)] opaque-card hover:border-[#0d9488]"><span>Survey of India (Official Map)</span><span>↗</span></a>
+              <a href="https://bharatmaps.gov.in/" target="_blank" rel="noopener" class="flex justify-between px-3 py-2 rounded-lg border border-[var(--border)] opaque-card hover:border-[#0d9488]"><span>BharatMaps (NIC / Govt. GIS)</span><span>↗</span></a>
+              <a id="gmaps-external-link" href="https://www.google.com/maps/search/?api=1&query=India" target="_blank" rel="noopener" class="flex justify-between px-3 py-2 rounded-lg border border-[var(--border)] opaque-card hover:border-[#0d9488]"><span>Open Area in Google Maps</span><span>↗</span></a>
+            </div>
+          </div>
+          <div class="space-y-1.5"><span class="text-xs text-[var(--muted-foreground)] font-bold">Quick Hub:</span><div id="quick-hub-chips" class="flex flex-wrap gap-1.5"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEMO MODAL -->
+  <div id="demo-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
+    <div class="w-full max-w-md rounded-2xl modal-card p-5 shadow-2xl space-y-3">
+      <div class="flex items-start justify-between gap-2"><div><h3 id="demo-modal-title" class="text-base font-extrabold">Book a Free No-Screen Sunday Demo</h3><p class="text-xs text-[var(--muted-foreground)] mt-0.5">We'll connect you with the nearest verified pod coordinator.</p></div><button id="close-demo-btn" class="px-2 py-1 rounded-lg text-xs border border-[var(--border)]">✕</button></div>
+      <form id="demo-form" class="space-y-2.5">
+        <input required placeholder="Your name" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+        <input required placeholder="Phone or WhatsApp number" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+        <input id="demo-loc-field" required placeholder="City, District or PIN code" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] opaque-surface" />
+        <button type="submit" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold marigold-cta">Reserve Free Spot</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[10000] px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"></div>
+
+  <script>
+    const indiaDirectory = {
+      'Andhra Pradesh':['Visakhapatnam','Vijayawada','Guntur','Tirupati'],'Arunachal Pradesh':['Itanagar','Tawang','Pasighat'],
+      'Assam':['Guwahati','Dibrugarh','Silchar'],'Bihar':['Patna','Gaya','Muzaffarpur','Bhagalpur'],
+      'Chhattisgarh':['Raipur','Bhilai','Bilaspur'],'Goa':['Panaji','Margao'],
+      'Gujarat':['Vadodara','Ahmedabad','Surat','Rajkot','Gandhinagar','Anand','Bhavnagar'],
+      'Haryana':['Gurugram','Faridabad','Panipat','Karnal'],'Himachal Pradesh':['Shimla','Dharamshala','Mandi'],
+      'Jharkhand':['Ranchi','Jamshedpur','Dhanbad'],'Karnataka':['Bengaluru','Mysuru','Mangaluru','Hubballi'],
+      'Kerala':['Kochi','Thiruvananthapuram','Kozhikode'],'Madhya Pradesh':['Indore','Bhopal','Gwalior','Jabalpur'],
+      'Maharashtra':['Pune','Mumbai','Nagpur','Nashik','Thane'],'Manipur':['Imphal'],'Meghalaya':['Shillong'],
+      'Mizoram':['Aizawl'],'Nagaland':['Kohima','Dimapur'],'Odisha':['Bhubaneswar','Cuttack','Rourkela'],
+      'Punjab':['Ludhiana','Amritsar','Jalandhar'],'Rajasthan':['Jaipur','Udaipur','Jodhpur','Kota'],
+      'Sikkim':['Gangtok'],'Tamil Nadu':['Chennai','Coimbatore','Madurai','Tiruchirappalli'],
+      'Telangana':['Hyderabad','Warangal'],'Tripura':['Agartala'],
+      'Uttar Pradesh':['Lucknow','Kanpur','Varanasi','Agra','Prayagraj','Noida','Ghaziabad'],
+      'Uttarakhand':['Dehradun','Haridwar','Haldwani'],'West Bengal':['Kolkata','Howrah','Siliguri','Durgapur'],
+      'Andaman & Nicobar Islands (UT)':['Sri Vijaya Puram (Port Blair)'],'Chandigarh (UT)':['Chandigarh'],
+      'Dadra & Nagar Haveli and Daman & Diu (UT)':['Daman','Silvassa'],'Delhi NCR (UT)':['New Delhi','South Delhi','Dwarka'],
+      'Jammu & Kashmir (UT)':['Srinagar','Jammu'],'Ladakh (UT)':['Leh','Kargil'],
+      'Lakshadweep (UT)':['Kavaratti'],'Puducherry (UT)':['Puducherry','Karaikal']
+    };
+    const quickHubs = [
+      {city:'Vadodara',state:'Gujarat'},{city:'Ahmedabad',state:'Gujarat'},{city:'Pune',state:'Maharashtra'},
+      {city:'New Delhi',state:'Delhi NCR (UT)'},{city:'Bengaluru',state:'Karnataka'},{city:'Jaipur',state:'Rajasthan'},
+      {city:'Patna',state:'Bihar'},{city:'Srinagar',state:'Jammu & Kashmir (UT)'},{city:'Leh',state:'Ladakh (UT)'},{city:'Guwahati',state:'Assam'}
+    ];
+    const dayMoments = [
+      { tod:'Morning', tag:'Offline Micro-Pod', bg:'#ccfbf1', fg:'#115e59', title:'Sunday Morning Library Circle', desc:'Kids gather at their neighborhood library with a verified local college mentor for hands-on fractions, paper folding, and laughter—zero screens needed.', pts:['60-minute face-to-face circle (4–8 kids)','Printed puzzle cards & real measuring tools','OTP check-in alert sent straight to parents'] },
+      { tod:'Afternoon', tag:'Zero-Screen Practice', bg:'#fef3c7', fg:'#92400e', title:'Hands-On Science & Story Hour', desc:'Right after school, kids unwind with playful experiments, storytelling, and TaRL-grouped activities tailored to their true comfort level.', pts:['Everyday household science demos','Zero grade-comparison stress','Confidence building for shy learners'] },
+      { tod:'Evening', tag:'Quick Visual Doubt', bg:'#ffedd5', fg:'#9a3412', title:'15-Minute Interactive Doubt Café', desc:'Stuck on one tricky sum? Hop onto the collaborative Math Whiteboard with Fraction Pizza, Number Lines, and quiet "Go slower" signals.', pts:['Short, focused 15-minute screen cap','Live drawings saved to PNG notes','No-Screen Takeaway card after class'] },
+      { tod:'Night', tag:'Parent Peace of Mind', bg:'#e0e7ff', fg:'#3730a3', title:'Calm Recap & Parent Update', desc:'Before bedtime, parents glance at the Parent Portal to see verified attendance, homework checked, mentor feedback, and weekly growth.', pts:['Offline vs. screen-time balance chart','Baseline → current TaRL skill bars','One-click downloadable monthly report'] }
+    ];
+    const faqs = [
+      { cat:'Parents', q:'How is Vidyambha different from regular online EdTech?', a:'Traditional EdTech focuses on long recorded videos from distant cities. Vidyambha connects your child with a trained local college mentor for weekly offline micro-pods (4–8 kids), keeping screen time low.' },
+      { cat:'Pricing', q:'How do fees stay around ₹500–₹700/month while paying tutors fairly?', a:'Small micro-pods (4–8 students) and zero-rent community hubs (after-hours school rooms, libraries, clubhouses) keep overhead low while paying trained tutors a fixed monthly salary.' },
+      { cat:'Pricing', q:'How do you ensure child safety during offline meetups?', a:'Every mentor completes college ID verification, parental consent checks, and mandatory safety training. Meetups take place at visible community hubs with verified check-ins.' },
+      { cat:'Parents', q:'Can parents track progress, homework, and screen time?', a:'Yes — open the Parent Portal to view outcome scores, offline vs. screen time charts, homework checkboxes, mentor notes, and downloadable reports.' },
+      { cat:'Parents', q:'What if my child is shy or behind their grade?', a:'We follow Teaching at the Right Level (TaRL): kids learn at their true comfort level with playful games and quiet whiteboard signals like "Go slower".' },
+      { cat:'Teachers', q:'How are college mentors selected and trained?', a:'Applicants submit college, district, experience, interests, and preferred slots. Strong fits pass our 4-module Training Academy before leading pods.' },
+      { cat:'Teachers', q:'How are trainers compensated?', a:'Trainers are paid a fixed monthly salary amount based on their role and assigned pods.' },
+      { cat:'Schools', q:'Why would schools partner with Vidyambha?', a:'We act as an after-school TaRL remedial partner using idle rooms after hours—boosting learning outcomes with zero extra hiring cost.' },
+      { cat:'Schools', q:'Does Vidyambha support all of India?', a:'Yes — all 28 States & 8 Union Territories plus any 6-digit PIN code are supported, with official Survey of India and BharatMaps references.' }
+    ];
+
+    const state = {
+      view:'home', role:'student', activeTab:'slots',
+      stateName:'All India', city:'All Districts', area:'All Areas', radiusKm:5, showAllIndia:true,
+      todFilter:'All', faqCat:'All',
+      slots:[
+        {id:'v1',state:'Gujarat',city:'Vadodara',area:'Alkapuri',hub:'Alkapuri Public Library',title:'Visual Fractions & Puzzle Pod',subject:'Maths',level:'Level 2',tod:'Morning',time:'Sun 8:30 AM',tutor:'Aarav Patel',college:'MSU Baroda',mode:'Offline-First',fee:600,cap:6,enrolled:4,booked:true},
+        {id:'v2',state:'Gujarat',city:'Vadodara',area:'Gotri',hub:'Gotri Park Clubhouse',title:'Everyday Science Lab (No-Screen)',subject:'Science',level:'Level 1',tod:'Afternoon',time:'Sat 2:30 PM',tutor:'Riya Shah',college:'Parul Univ.',mode:'Offline-First',fee:550,cap:6,enrolled:5,booked:false},
+        {id:'a1',state:'Gujarat',city:'Ahmedabad',area:'Maninagar',hub:'Maninagar Reading Hall',title:'No-Fear Maths Circle',subject:'Maths',level:'Level 1',tod:'Morning',time:'Sun 9:00 AM',tutor:'Dhruv Modi',college:'LD Engg',mode:'Offline-First',fee:600,cap:6,enrolled:4,booked:false},
+        {id:'p1',state:'Maharashtra',city:'Pune',area:'Kothrud',hub:'Kothrud Community Hall',title:'Geometry & Logic Pod',subject:'Maths',level:'Level 2',tod:'Evening',time:'Sat 5:00 PM',tutor:'Tanvi Kulkarni',college:'COEP Pune',mode:'Offline-First',fee:650,cap:6,enrolled:4,booked:false},
+        {id:'b1',state:'Karnataka',city:'Bengaluru',area:'Indiranagar',hub:'Neighborhood Library',title:'Logic & Beginner Coding',subject:'Coding',level:'Level 3',tod:'Evening',time:'Fri 6:00 PM',tutor:'Ananya Rao',college:'RVCE',mode:'Hybrid',fee:700,cap:6,enrolled:4,booked:false},
+        {id:'j1',state:'Rajasthan',city:'Jaipur',area:'Malviya Nagar',hub:'Short Live Board',title:'Calm Night Doubt Room',subject:'Science',level:'Level 2',tod:'Night',time:'8:30 PM',tutor:'Vikram Singh',college:'MNIT Jaipur',mode:'Short Online Doubt',fee:500,cap:5,enrolled:3,booked:false}
+      ],
+      doubts:[
+        {id:'d1',city:'Vadodara',subject:'Maths',tod:'Evening',topic:'Negative numbers on number line',text:'Can we draw subtracting a negative number together?',status:'Matched: Aarav Patel'},
+        {id:'d2',city:'Pune',subject:'Science',tod:'Night',topic:'Series circuits brightness',text:'Why does a bulb get dimmer when a second bulb is added?',status:'Waiting for mentor'}
+      ],
+      mentors:[
+        {city:'Vadodara',name:'Aarav Patel',college:'MSU Baroda',focus:'Visual Maths & TaRL basics',tod:'Sun 8:30 AM · Offline'},
+        {city:'Vadodara',name:'Riya Shah',college:'Parul Univ.',focus:'Hands-on Science demos',tod:'Sat 2:30 PM · Offline'},
+        {city:'Pune',name:'Tanvi Kulkarni',college:'COEP Pune',focus:'Geometry & exam calm',tod:'Sat 5:00 PM · Offline'},
+        {city:'Bengaluru',name:'Ananya Rao',college:'RVCE',focus:'Logic & coding puzzles',tod:'Fri 6:00 PM · Hybrid'}
+      ],
+      applicants:[
+        {id:'ap1',name:'Ishita Sen',college:'MSU Baroda',city:'Vadodara',interest:'Maths',exp:'Experienced',status:'In Training',score:94},
+        {id:'ap2',name:'Dev Patel',college:'NIT Surat',city:'Surat',interest:'Coding',exp:'Intermediate',status:'Applied',score:85},
+        {id:'ap3',name:'Kavya Menon',college:'St. Xavier\'s',city:'Mumbai',interest:'English',exp:'Experienced',status:'Verified',score:96}
+      ],
+      trainingModules:[
+        {id:'t1',title:'TaRL Level-Based Pedagogy',done:true},
+        {id:'t2',title:'Whiteboard & Zero-Screen Games',done:true},
+        {id:'t3',title:'Offline Safety & Parent Trust',done:false},
+        {id:'t4',title:'5-Min Demo Lesson Review',done:false}
+      ],
+      activities:[
+        'Compare 2/4 and 4/8 on the Fraction Pizza—then fold a real paper sheet to prove it!',
+        'Click "+ Number Line" and hop right for + and left for − with 3 dice rolls.',
+        'Draw a triangle on the grid and measure each side using the draggable Ruler!'
+      ],
+      activityIdx:0
+    };
+
+    const parentData = {
+      aarav:{name:'Aarav',grade:'Grade 7',mentor:'Aarav Patel (MSU Baroda)',score:'82%',gain:'+18% vs baseline',att:'92%',attSub:'11 / 12 verified',days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],off:[0,0,0,0,0,30,60],on:[12,0,15,0,15,0,0],outcomes:[{s:'Maths (Fractions & Integers)',base:48,curr:84},{s:'Science (Electricity)',base:55,curr:79},{s:'English (Reading)',base:62,curr:83}],hw:[{id:'h1',t:'Fold paper into 3/8 & 1/2',m:'Maths · No-Screen',done:true},{id:'h2',t:'5 negative-number line hops',m:'Maths · Notebook',done:true},{id:'h3',t:'Spot 3 simple machines at home',m:'Science · No-Screen',done:true},{id:'h4',t:'2-min Fraction Pizza quiz',m:'Maths · Due Fri',done:false}],sessions:[{dt:'Sun · 8:30 AM',title:'Visual Fractions Pod (Offline)',note:'Explained equivalent fractions clearly to peers!'},{dt:'Wed · 5:30 PM',title:'Number Line Doubt Check (15m)',note:'Cleared subtracting negative numbers.'}]},
+      riya:{name:'Riya',grade:'Grade 5',mentor:'Riya Shah (Parul Univ.)',score:'86%',gain:'+21% vs baseline',att:'100%',attSub:'10 / 10 verified',days:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],off:[0,0,0,0,0,75,0],on:[10,0,10,0,10,0,0],outcomes:[{s:'Maths (Multiplication)',base:52,curr:88},{s:'Science (Plants & Water)',base:60,curr:85},{s:'English (Storytelling)',base:58,curr:84}],hw:[{id:'r1',t:'Draw a leaf & label 3 parts',m:'Science · Notebook',done:true},{id:'r2',t:'3x dice multiplication game',m:'Maths · No-Screen',done:true},{id:'r3',t:'Read 1 short story aloud',m:'English · Due Sat',done:false}],sessions:[{dt:'Sat · 2:30 PM',title:'Everyday Science Lab (Offline)',note:'Loved building the simple water filter demo.'},{dt:'Thu · 6:00 PM',title:'Tables Confidence Chat (10m)',note:'Mastered 7x and 8x tables calmly.'}]}
+    };
+
+    const escapeHtml = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+    const gmapsUrl = q => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q + ', India')}`;
+    function showToast(msg) { const el=document.getElementById('toast'); el.textContent=msg; el.classList.remove('opacity-0'); clearTimeout(showToast._t); showToast._t=setTimeout(()=>el.classList.add('opacity-0'),2200); }
+
+    // ---------- Hero Interactive Pizza & Dice ----------
+    let heroSlices = 3;
+    function renderHeroPizza() {
+      const den = 8, r = 34;
+      let out = '';
+      for (let i = 0; i < den; i++) {
+        const a1 = -Math.PI/2 + i*2*Math.PI/den, a2 = -Math.PI/2 + (i+1)*2*Math.PI/den;
+        out += `<path d="M0 0 L${(Math.cos(a1)*r).toFixed(1)} ${(Math.sin(a1)*r).toFixed(1)} A${r} ${r} 0 0 1 ${(Math.cos(a2)*r).toFixed(1)} ${(Math.sin(a2)*r).toFixed(1)} Z" fill="${i<heroSlices?'#f59e0b':'#fff7ed'}" stroke="#92400e" stroke-width="1.8"/>`;
+      }
+      document.getElementById('hero-pizza-svg').innerHTML = out;
+      document.getElementById('hero-pizza-label').textContent = `${heroSlices} / 8 slices = ${((heroSlices/8)*100).toFixed(1).replace(/\.0$/,'')}%`;
+    }
+    document.getElementById('hero-pizza-svg').addEventListener('click', () => { heroSlices = (heroSlices % 8) + 1; renderHeroPizza(); });
+    document.getElementById('hero-roll-btn').addEventListener('click', () => {
+      const a = Math.floor(Math.random()*12)+1, b = Math.floor(Math.random()*12)+1;
+      document.getElementById('hero-dice-label').textContent = `${a} + ${b} = ${a+b}`;
+    });
+
+    // ---------- Interactive Day Timeline ----------
+    function renderDayMoment(idx) {
+      const m = dayMoments[idx] || dayMoments[0];
+      document.querySelectorAll('.day-btn').forEach((btn, i) => {
+        btn.style.borderColor = i === idx ? '#0d9488' : 'var(--border)';
+      });
+      const tag = document.getElementById('day-tag');
+      tag.textContent = m.tag; tag.style.background = m.bg; tag.style.color = m.fg;
+      document.getElementById('day-title').textContent = m.title;
+      document.getElementById('day-desc').textContent = m.desc;
+      document.getElementById('day-points').innerHTML = m.pts.map(p => `<li class="flex items-start gap-2"><span style="color:#0d9488">✓</span><span>${escapeHtml(p)}</span></li>`).join('');
+      document.getElementById('day-cta-btn').onclick = () => {
+        setView('portal');
+        if (m.tod === 'Night') setRole('parent');
+        else { state.todFilter = m.tod; setRole('student'); renderSlots(); }
+      };
+    }
+    document.querySelectorAll('.day-btn').forEach(btn => btn.addEventListener('click', () => renderDayMoment(Number(btn.dataset.day))));
+
+    // ---------- View / Role / Tab Navigation ----------
+    function setView(v) {
+      state.view = v;
+      document.getElementById('view-home').classList.toggle('hidden', v !== 'home');
+      document.getElementById('view-portal').classList.toggle('hidden', v !== 'portal');
+      document.getElementById('mode-website').className = v==='home' ? 'px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition' : 'px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)] transition';
+      document.getElementById('mode-portal').className = v==='portal' ? 'px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] transition' : 'px-3 sm:px-4 py-1.5 rounded-xl text-xs font-bold text-[var(--muted-foreground)] transition';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (v === 'portal' && state.activeTab === 'board') requestAnimationFrame(() => { resizeCanvas(); redrawBoard(); });
+    }
+    document.getElementById('mode-website').addEventListener('click', () => setView('home'));
+    document.getElementById('brand-home-btn').addEventListener('click', () => setView('home'));
+    document.getElementById('back-to-website-btn').addEventListener('click', () => setView('home'));
+    document.getElementById('mode-portal').addEventListener('click', () => setView('portal'));
+    document.getElementById('cta-portal-btn').addEventListener('click', () => setView('portal'));
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('panel-' + tab)?.classList.remove('hidden');
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        const active = b.dataset.tab === tab;
+        const hidden = b.id === 'teacher-tab-btn' && state.role !== 'teacher';
+        b.className = 'nav-tab px-3 py-1.5 rounded-xl text-xs font-bold ' + (hidden?'hidden ':'') + (b.dataset.tab==='bookings'?'inline-flex items-center gap-1.5 ':'') + (active?'opaque-tint':'text-[var(--muted-foreground)]');
+      });
+      if (tab === 'board') requestAnimationFrame(() => { resizeCanvas(); redrawBoard(); });
+      if (tab === 'bookings') renderBookings();
+      if (tab === 'apply') renderApply();
+      if (tab === 'teacher') { renderTeacherStats(); updateEcon(); }
+      if (tab === 'parent') renderParentPortal();
+    }
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    function setRole(role) {
+      state.role = role;
+      const act = 'px-3 py-1 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]';
+      const idl = 'px-3 py-1 rounded-lg text-xs font-bold text-[var(--muted-foreground)]';
+      document.getElementById('role-student').className = role==='student'?act:idl;
+      document.getElementById('role-teacher').className = role==='teacher'?act:idl;
+      document.getElementById('role-parent').className = role==='parent'?act:idl;
+      document.getElementById('teacher-tab-btn').classList.toggle('hidden', role !== 'teacher');
+      if (role === 'student') switchTab('slots'); else if (role === 'teacher') switchTab('teacher'); else switchTab('parent');
+    }
+    document.getElementById('role-student').addEventListener('click', () => setRole('student'));
+    document.getElementById('role-teacher').addEventListener('click', () => setRole('teacher'));
+    document.getElementById('role-parent').addEventListener('click', () => setRole('parent'));
+
+    document.querySelectorAll('.launch-role-btn').forEach(b => b.addEventListener('click', () => { setView('portal'); setRole(b.dataset.launchRole); }));
+    document.getElementById('hero-open-board').addEventListener('click', () => { setView('portal'); switchTab('board'); });
+    document.getElementById('hero-open-parent').addEventListener('click', () => { setView('portal'); setRole('parent'); });
+    document.getElementById('hero-apply-btn').addEventListener('click', () => { setView('portal'); switchTab('apply'); });
+    document.getElementById('hero-search-form').addEventListener('submit', e => {
+      e.preventDefault(); const q = document.getElementById('hero-loc-input').value.trim();
+      if (q) { state.showAllIndia=false; state.city=q; state.stateName='India'; for (const [st,ds] of Object.entries(indiaDirectory)){const h=ds.find(d=>d.toLowerCase().includes(q.toLowerCase())); if(h){state.city=h;state.stateName=st;break;}} syncLocLabels(); renderSlots(); }
+      setView('portal'); switchTab('slots');
+    });
+
+    const moodTips = { fresh:'Great energy! Try an Offline Pod or Math Dice game.', curious:'Drop questions on the board or explore Fraction Pizza!', stuck:'Totally normal—TaRL meets you at your pace.', tired:'Keep screens short today with a calm 15-min check-in.' };
+    document.querySelectorAll('.mood-btn').forEach(b => b.addEventListener('click', () => document.getElementById('mood-tip').textContent = moodTips[b.dataset.mood]));
+
+    // ---------- Location Picker ----------
+    const locModal=document.getElementById('location-modal'), locStateSel=document.getElementById('loc-state'), locDistIn=document.getElementById('loc-district'), locAreaIn=document.getElementById('loc-area'), locRadIn=document.getElementById('loc-radius');
+    const updateDistList = st => document.getElementById('india-districts-datalist').innerHTML = (st==='All India'?Object.values(indiaDirectory).flat():(indiaDirectory[st]||[])).map(d=>`<option value="${escapeHtml(d)}"></option>`).join('');
+    const syncLocLabels = () => { document.getElementById('header-loc-label').textContent = state.showAllIndia?'All India':`${state.city}, ${state.stateName}`; document.getElementById('locality-headline').textContent = state.showAllIndia?'Pan-India Neighborhood Learning Pods':`${state.city} Learning Pods (${state.radiusKm} km)`; document.getElementById('toggle-all-india-btn').textContent = state.showAllIndia?'Showing All India':'Show All India'; };
+    const updExtMap = () => { const q=[locAreaIn.value.trim(),locDistIn.value.trim(),locStateSel.value==='All India'?'':locStateSel.value].filter(Boolean).join(', ')||'India'; document.getElementById('gmaps-external-link').href=gmapsUrl(q); };
+    function renderQuickHubs() { const cur=locDistIn.value.trim().toLowerCase(), w=document.getElementById('quick-hub-chips'); w.innerHTML=quickHubs.map(h=>`<button type="button" data-qc="${escapeHtml(h.city)}" data-qs="${escapeHtml(h.state)}" class="qhb px-2 py-1 rounded-lg text-xs font-medium border ${cur===h.city.toLowerCase()?'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]':'border-[var(--border)] opaque-card'}">${escapeHtml(h.city)}</button>`).join(''); w.querySelectorAll('.qhb').forEach(b=>b.addEventListener('click',()=>{locStateSel.value=b.dataset.qs;updateDistList(b.dataset.qs);locDistIn.value=b.dataset.qc;locAreaIn.value='';updExtMap();renderQuickHubs();})); }
+    function initLocPicker() { const sts=Object.keys(indiaDirectory); document.getElementById('india-states-datalist').innerHTML=sts.map(s=>`<option value="${escapeHtml(s)}"></option>`).join(''); locStateSel.innerHTML=`<option value="All India">All India (28 States + 8 UTs)</option>`+sts.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join(''); updateDistList('All India'); renderQuickHubs(); syncLocLabels(); }
+    const closeLocModal=()=>{locModal.classList.remove('modal-open');document.body.style.overflow='';};
+    document.getElementById('open-location-btn').addEventListener('click',()=>{locStateSel.value=state.showAllIndia?'All India':(indiaDirectory[state.stateName]?state.stateName:'All India');updateDistList(locStateSel.value);locDistIn.value=state.showAllIndia?'':state.city;locAreaIn.value=(!state.showAllIndia&&state.area!=='All Areas')?state.area:'';locRadIn.value=state.radiusKm;document.getElementById('loc-radius-label').textContent=`${state.radiusKm} km`;updExtMap();renderQuickHubs();locModal.classList.add('modal-open');document.body.style.overflow='hidden';});
+    document.getElementById('close-location-btn').addEventListener('click',closeLocModal);
+    locModal.addEventListener('click',e=>{if(e.target===locModal)closeLocModal();});
+    locStateSel.addEventListener('change',()=>{updateDistList(locStateSel.value);locDistIn.value='';locAreaIn.value='';updExtMap();renderQuickHubs();});
+    locDistIn.addEventListener('input',()=>{updExtMap();renderQuickHubs();}); locAreaIn.addEventListener('input',updExtMap);
+    locRadIn.addEventListener('input',()=>document.getElementById('loc-radius-label').textContent=`${locRadIn.value} km`);
+    document.getElementById('loc-search').addEventListener('input',e=>{const q=e.target.value.trim();if(!q)return;for(const[st,ds]of Object.entries(indiaDirectory)){const h=ds.find(d=>d.toLowerCase().includes(q.toLowerCase()));if(h){locStateSel.value=st;updateDistList(st);locDistIn.value=h;updExtMap();renderQuickHubs();return;}}if(/^\d{6}$/.test(q))locAreaIn.value=`PIN ${q}`;else locDistIn.value=q;updExtMap();});
+    document.getElementById('loc-search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('apply-location-btn').click();}});
+    document.getElementById('loc-gps-btn').addEventListener('click',()=>{if(!navigator.geolocation)return showToast('GPS unavailable');navigator.geolocation.getCurrentPosition(p=>{const lt=p.coords.latitude.toFixed(4),lg=p.coords.longitude.toFixed(4);locAreaIn.value=`${lt}, ${lg}`;document.getElementById('gmaps-external-link').href=`https://www.google.com/maps/search/?api=1&query=${lt},${lg}`;showToast(`GPS locked (${lt}, ${lg})`);},()=>showToast('Location blocked'));});
+    document.getElementById('apply-location-btn').addEventListener('click',()=>{const st=locStateSel.value,d=locDistIn.value.trim(),a=locAreaIn.value.trim();state.radiusKm=Number(locRadIn.value)||5;if(st==='All India'&&!d&&!a){state.showAllIndia=true;}else{state.showAllIndia=false;state.stateName=st==='All India'?'India':st;state.city=d||a||st;state.area=a||'All Areas';}syncLocLabels();renderSlots();renderDoubts();renderTeacherStats();closeLocModal();showToast(state.showAllIndia?'Showing All India':`Filtered to ${state.city}`);});
+    document.getElementById('reset-all-india-btn').addEventListener('click',()=>{state.showAllIndia=true;syncLocLabels();renderSlots();renderDoubts();renderTeacherStats();closeLocModal();});
+    document.getElementById('toggle-all-india-btn').addEventListener('click',()=>{state.showAllIndia=true;syncLocLabels();renderSlots();});
+
+    // ---------- Pods, Doubts, Apply, Teacher, Parent, FAQs ----------
+    function renderSlots(){
+      const base=state.showAllIndia?state.slots:state.slots.filter(s=>s.city.toLowerCase().includes(state.city.toLowerCase()));
+      ['Morning','Afternoon','Evening','Night'].forEach(t=>{const el=document.querySelector(`[data-tod-count="${t}"]`);if(el)el.textContent=base.filter(s=>s.tod===t).length;});
+      document.getElementById('booking-count').textContent=state.slots.filter(s=>s.booked).length;
+      document.querySelectorAll('.tod-card').forEach(c=>{c.className='tod-card text-left p-3.5 rounded-2xl border-2 '+(c.dataset.tod===state.todFilter?'border-[#0d9488] opaque-tint':'border-[var(--border)] opaque-card');});
+      const subj=document.getElementById('filter-subject').value,mode=document.getElementById('filter-mode').value;
+      const list=base.filter(s=>(state.todFilter==='All'||s.tod===state.todFilter)&&(subj==='All'||s.subject===subj)&&(mode==='All'||s.mode===mode));
+      document.getElementById('slot-results-label').textContent=`${list.length} pods shown`;
+      const g=document.getElementById('slots-grid');
+      if(!list.length){g.innerHTML=`<div class="md:col-span-2 lg:col-span-3 rounded-2xl border-2 border-dashed border-[var(--border)] opaque-card p-8 text-center space-y-2"><p class="text-sm font-bold">No pod in ${escapeHtml(state.city)} yet — be the first!</p><button id="empty-all" class="px-4 py-2 rounded-xl text-xs font-bold brand-cta">Show All India</button></div>`;document.getElementById('empty-all')?.addEventListener('click',()=>{state.showAllIndia=true;syncLocLabels();renderSlots();});return;}
+      g.innerHTML=list.map(s=>`<article class="tactile-card rounded-2xl p-4 flex flex-col justify-between gap-3"><div class="space-y-2"><div class="flex justify-between gap-1 text-xs"><span class="px-2.5 py-0.5 rounded-full opaque-tint font-bold">${escapeHtml(s.tod)} · ${escapeHtml(s.subject)}</span><span class="font-bold text-[var(--success)]">${escapeHtml(s.mode)}</span></div><h3 class="text-sm font-extrabold">${escapeHtml(s.title)}</h3><div class="rounded-xl opaque-surface border border-[var(--card-border)] px-3 py-2 text-xs space-y-0.5"><div class="flex justify-between font-bold"><span>${escapeHtml(s.time)}</span><span class="text-[#ea580c]">₹${s.fee}/mo</span></div><div class="flex justify-between text-[var(--muted-foreground)] gap-2"><a href="${gmapsUrl(s.hub+', '+s.city)}" target="_blank" rel="noopener" class="truncate hover:underline">${escapeHtml(s.city)} · ${escapeHtml(s.hub)} ↗</a><span class="shrink-0">${s.enrolled}/${s.cap}</span></div></div><p class="text-xs text-[var(--muted-foreground)]"><strong class="text-[var(--foreground)]">${escapeHtml(s.tutor)}</strong> · ${escapeHtml(s.college)} · ${escapeHtml(s.level)}</p></div><div class="flex gap-2"><button data-book="${s.id}" class="flex-1 py-2 rounded-xl text-xs font-bold ${s.booked?'opaque-tint border border-[var(--primary)]':'brand-cta'}">${s.booked?'Joined ✓':'Join Pod'}</button><button data-board="${s.id}" class="px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface">Board</button></div></article>`).join('');
+      g.querySelectorAll('[data-book]').forEach(b=>b.addEventListener('click',()=>{const s=state.slots.find(x=>x.id===b.dataset.book);if(!s)return;s.booked=!s.booked;s.enrolled=Math.max(0,Math.min(s.cap,s.enrolled+(s.booked?1:-1)));renderSlots();showToast(s.booked?`Joined "${s.title}"`:`Left "${s.title}"`);}));
+      g.querySelectorAll('[data-board]').forEach(b=>b.addEventListener('click',()=>{const s=state.slots.find(x=>x.id===b.dataset.board);if(!s)return;document.getElementById('board-session-title').textContent=s.title;document.getElementById('board-session-meta').textContent=`${s.city} · ${s.tutor} · ${s.mode}`;switchTab('board');}));
+    }
+    document.querySelectorAll('.tod-card').forEach(c=>c.addEventListener('click',()=>{state.todFilter=state.todFilter===c.dataset.tod?'All':c.dataset.tod;renderSlots();}));
+    document.getElementById('show-all-tod').addEventListener('click',()=>{state.todFilter='All';renderSlots();});
+    ['filter-subject','filter-mode'].forEach(id=>document.getElementById(id).addEventListener('change',renderSlots));
+
+    function renderBookings(){const b=state.slots.filter(s=>s.booked),el=document.getElementById('bookings-list');el.innerHTML=b.length?b.map(s=>`<div class="tactile-card rounded-2xl p-4 space-y-3"><div><span class="text-xs px-2 py-0.5 rounded-full opaque-tint font-bold">${escapeHtml(s.city)} · ${escapeHtml(s.mode)}</span><h3 class="text-sm font-extrabold mt-2">${escapeHtml(s.title)}</h3><p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.time)} · ${escapeHtml(s.hub)} · ${escapeHtml(s.tutor)}</p></div><div class="flex gap-2"><button data-jb="${s.id}" class="flex-1 py-2 rounded-xl text-xs font-bold brand-cta">Open Board</button><button data-lv="${s.id}" class="px-3 py-2 rounded-xl text-xs font-bold border border-[var(--border)] opaque-surface">Leave</button></div></div>`).join(''):`<p class="text-xs text-[var(--muted-foreground)] md:col-span-2 text-center py-8 opaque-card rounded-2xl border-2 border-dashed border-[var(--border)]">No pods joined yet.</p>`;el.querySelectorAll('[data-jb]').forEach(x=>x.addEventListener('click',()=>switchTab('board')));el.querySelectorAll('[data-lv]').forEach(x=>x.addEventListener('click',()=>{const s=state.slots.find(y=>y.id===x.dataset.lv);if(s){s.booked=false;s.enrolled=Math.max(0,s.enrolled-1);}renderSlots();renderBookings();}));}
+
+    function renderDoubts(){document.getElementById('doubt-count').textContent=`${state.doubts.length} active`;document.getElementById('doubts-list').innerHTML=state.doubts.map(d=>`<div class="rounded-xl border border-[var(--border)] opaque-surface p-3 space-y-1 text-xs"><div class="flex justify-between"><strong class="text-[var(--primary)]">${escapeHtml(d.subject)} · ${escapeHtml(d.city)}</strong><span class="text-[var(--muted-foreground)]">${escapeHtml(d.tod)}</span></div><p class="text-sm font-bold">${escapeHtml(d.topic)}</p><p class="text-[var(--muted-foreground)]">${escapeHtml(d.text)}</p><div class="flex justify-between pt-1"><span class="text-[var(--success)] font-bold">${escapeHtml(d.status)}</span><button data-db="${d.id}" class="text-[var(--primary)] font-bold hover:underline">Open on Board →</button></div></div>`).join('');document.querySelectorAll('[data-db]').forEach(b=>b.addEventListener('click',()=>{const d=state.doubts.find(x=>x.id===b.dataset.db);if(d){switchTab('board');addStickyNote(`Doubt: ${d.topic}\n${d.text}`,'#fef08a');}}));document.getElementById('mentors-list').innerHTML=state.mentors.map(m=>`<div class="rounded-xl border border-[var(--border)] opaque-surface p-3 space-y-1 text-xs"><div class="flex justify-between"><strong>${escapeHtml(m.name)}</strong><span class="text-[var(--muted-foreground)]">${escapeHtml(m.city)}</span></div><p class="text-[var(--muted-foreground)]">${escapeHtml(m.college)}</p><p>${escapeHtml(m.focus)}</p><p class="text-[var(--success)] font-bold">${escapeHtml(m.tod)}</p></div>`).join('');}
+    document.getElementById('doubt-form').addEventListener('submit',e=>{e.preventDefault();state.doubts.unshift({id:'d'+Date.now(),city:state.showAllIndia?'India':state.city,subject:document.getElementById('doubt-subject').value,tod:document.getElementById('doubt-tod').value,topic:document.getElementById('doubt-topic').value.trim(),text:document.getElementById('doubt-text').value.trim(),status:'Waiting for mentor'});e.target.reset();renderDoubts();showToast('Doubt sent!');});
+
+    function renderApply(){const f=document.getElementById('vet-filter').value,items=state.applicants.filter(a=>f==='All'||a.status===f);document.getElementById('applicants-list').innerHTML=items.map(a=>`<div class="rounded-xl border border-[var(--border)] opaque-surface p-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div><strong>${escapeHtml(a.name)}</strong> · ${escapeHtml(a.college)} <span class="text-[var(--muted-foreground)]">(${escapeHtml(a.city)} · ${escapeHtml(a.interest)} · Fit ${a.score}%)</span></div>${a.status==='Verified'?'<span class="text-[var(--success)] font-bold">Verified ✓</span>':`<button data-adv="${a.id}" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">${a.status==='Applied'?'Move to Training':'Verify'}</button>`}</div>`).join('');document.querySelectorAll('[data-adv]').forEach(b=>b.addEventListener('click',()=>{const a=state.applicants.find(x=>x.id===b.dataset.adv);if(a){a.status=a.status==='Applied'?'In Training':'Verified';renderApply();}}));document.getElementById('training-modules-list').innerHTML=state.trainingModules.map(m=>`<label class="flex items-center gap-2 rounded-xl border border-[var(--border)] opaque-surface px-3 py-2 text-xs cursor-pointer"><input type="checkbox" data-tm="${m.id}" ${m.done?'checked':''} class="accent-[var(--primary)]"/><span class="font-medium">${escapeHtml(m.title)}</span></label>`).join('');document.querySelectorAll('[data-tm]').forEach(cb=>cb.addEventListener('change',()=>{const m=state.trainingModules.find(x=>x.id===cb.dataset.tm);if(m)m.done=cb.checked;renderApply();}));const pct=Math.round((state.trainingModules.filter(m=>m.done).length/state.trainingModules.length)*100);document.getElementById('training-progress-label').textContent=`${pct}% complete`;document.getElementById('training-progress-bar').style.width=`${pct}%`;}
+    document.getElementById('vet-filter').addEventListener('change',renderApply);
+    document.getElementById('apply-form').addEventListener('submit',e=>{e.preventDefault();const exp=document.getElementById('app-exp').value;state.applicants.unshift({id:'ap'+Date.now(),name:document.getElementById('app-name').value.trim(),college:document.getElementById('app-college').value.trim(),city:document.getElementById('app-city').value.trim(),interest:document.getElementById('app-interest').value,exp,status:'Applied',score:exp==='Experienced'?93:exp==='Intermediate'?84:74});e.target.reset();renderApply();showToast('Application submitted!');});
+
+    function renderTeacherStats(){const pods=state.showAllIndia?state.slots:state.slots.filter(s=>s.city.toLowerCase().includes(state.city.toLowerCase())),rev=pods.reduce((a,s)=>a+s.fee*s.enrolled,0),sal=pods.length*2500;document.getElementById('t-stat-pods').textContent=pods.length;document.getElementById('t-stat-rev').textContent=`₹${rev.toLocaleString('en-IN')}`;document.getElementById('t-stat-pay').textContent=`₹${sal.toLocaleString('en-IN')}`;document.getElementById('t-stat-margin').textContent=`₹${(rev-sal).toLocaleString('en-IN')}`;}
+    document.getElementById('teacher-slot-form').addEventListener('submit',e=>{e.preventDefault();state.slots.unshift({id:'p'+Date.now(),state:document.getElementById('ts-state').value.trim(),city:document.getElementById('ts-city').value.trim(),area:document.getElementById('ts-area').value.trim(),hub:document.getElementById('ts-hub').value.trim(),title:document.getElementById('ts-title').value.trim(),subject:document.getElementById('ts-subject').value,level:'Level 2',tod:document.getElementById('ts-tod').value,time:document.getElementById('ts-time').value.trim(),tutor:'You (Verified)',college:'Trained Mentor',mode:document.getElementById('ts-mode').value,fee:600,cap:6,enrolled:1,booked:false});e.target.reset();renderSlots();renderTeacherStats();showToast('Pod published!');});
+    function updateEcon(){const f=Number(document.getElementById('ec-fee').value),sz=Number(document.getElementById('ec-size').value),b=Number(document.getElementById('ec-batches').value),sal=Number(document.getElementById('ec-sal').value),rev=f*sz*b;document.getElementById('ec-fee-lbl').textContent=`₹${f}`;document.getElementById('ec-size-lbl').textContent=sz;document.getElementById('ec-batches-lbl').textContent=b;document.getElementById('ec-sal-lbl').textContent=`₹${sal.toLocaleString('en-IN')}`;document.getElementById('ec-rev').textContent=`₹${rev.toLocaleString('en-IN')}`;document.getElementById('ec-pay').textContent=`₹${sal.toLocaleString('en-IN')}`;document.getElementById('ec-margin').textContent=`₹${(rev-sal).toLocaleString('en-IN')}`;document.getElementById('ec-kids').textContent=sz*b;}
+    ['ec-fee','ec-size','ec-batches','ec-sal'].forEach(id=>document.getElementById(id).addEventListener('input',updateEcon));
+
+    function renderParentPortal(){const c=parentData[document.getElementById('parent-child-select').value];if(!c){document.getElementById('parent-hw-list').innerHTML='<p class=\"text-xs text-[var(--muted-foreground)]\">Sign in with your parent account to view linked student progress.</p>';document.getElementById('parent-outcomes-list').innerHTML='';document.getElementById('parent-sessions-list').innerHTML='';document.getElementById('parent-time-chart').innerHTML='';return;}const offS=c.off.reduce((a,b)=>a+b,0),onS=c.on.reduce((a,b)=>a+b,0),done=c.hw.filter(h=>h.done).length;document.getElementById('parent-screen-cap').value=c.screenCap;document.getElementById('p-cap-label').textContent=`${c.screenCap} min / day`;document.getElementById('parent-wa-summary').checked=c.whatsappSummary;document.getElementById('parent-checkin-alerts').checked=c.checkinAlerts;document.getElementById('p-kpi-score').textContent=c.score;document.getElementById('p-kpi-gain').textContent=c.gain;document.getElementById('p-kpi-time').textContent=`${offS+onS} min`;document.getElementById('p-kpi-split').textContent=`${offS}m offline · ${onS}m online`;document.getElementById('p-kpi-hw').textContent=`${done} / ${c.hw.length}`;document.getElementById('p-kpi-att').textContent=c.att;document.getElementById('p-kpi-att-sub').textContent=c.attSub;document.getElementById('p-hw-badge').textContent=`${c.hw.length-done} pending`;const maxV=Math.max(60,...c.days.map((_,i)=>c.off[i]+c.on[i]));let bars=`<line x1="12" y1="128" x2="348" y2="128" stroke="var(--border)" stroke-width="1"/>`;c.days.forEach((d,i)=>{const x=24+i*48,oh=Math.round((c.off[i]/maxV)*108),nh=Math.round((c.on[i]/maxV)*108),oy=128-oh,ny=oy-nh,tot=c.off[i]+c.on[i];if(oh>0)bars+=`<rect x="${x}" y="${oy}" width="26" height="${oh}" rx="5" fill="#059669"/>`;if(nh>0)bars+=`<rect x="${x}" y="${ny}" width="26" height="${nh}" rx="5" fill="#0d9488"/>`;if(tot>0)bars+=`<text x="${x+13}" y="${ny-5}" font-size="10" text-anchor="middle" fill="var(--muted-foreground)">${tot}m</text>`;bars+=`<text x="${x+13}" y="144" font-size="11" text-anchor="middle" fill="var(--muted-foreground)">${d}</text>`;});document.getElementById('parent-time-chart').innerHTML=bars;document.getElementById('parent-outcomes-list').innerHTML=c.outcomes.map(o=>`<div class="space-y-1 text-xs"><div class="flex justify-between"><span class="font-bold">${escapeHtml(o.s)}</span><span>${o.base}% → <strong class="text-[var(--success)]">${o.curr}%</strong></span></div><div class="relative w-full h-3 rounded-full opaque-surface border border-[var(--border)] overflow-hidden"><div class="h-full rounded-full" style="width:${o.curr}%;background:linear-gradient(90deg,#0f766e,#10b981)"></div><div class="absolute top-0 bottom-0 w-0.5 bg-[var(--foreground)]" style="left:${o.base}%"></div></div></div>`).join('');const hwEl=document.getElementById('parent-hw-list');hwEl.innerHTML=c.hw.map(h=>`<label class="flex items-start gap-2.5 rounded-xl border ${h.done?'border-[var(--success)] opaque-tint':'border-[var(--border)] opaque-surface'} p-2.5 text-xs cursor-pointer"><input type="checkbox" data-hw="${h.id}" ${h.done?'checked':''} class="mt-0.5 accent-[var(--primary)]"/><span class="flex-1"><strong class="${h.done?'line-through opacity-75':''}">${escapeHtml(h.t)}</strong><br/><span class="text-[var(--muted-foreground)]">${escapeHtml(h.m)}</span></span></label>`).join('');hwEl.querySelectorAll('[data-hw]').forEach(cb=>cb.addEventListener('change',()=>{const h=c.hw.find(x=>x.id===cb.dataset.hw);if(h)h.done=cb.checked;renderParentPortal();}));document.getElementById('parent-sessions-list').innerHTML=c.sessions.map(s=>`<div class="rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-xs space-y-0.5"><div class="flex justify-between"><strong>${escapeHtml(s.title)}</strong><span class="text-[var(--success)] font-bold">${escapeHtml(s.dt)}</span></div><p class="text-[var(--muted-foreground)]">“${escapeHtml(s.note)}”</p></div>`).join('');}
+    document.getElementById('parent-child-select').addEventListener('change',renderParentPortal);
+    document.getElementById('parent-screen-cap').addEventListener('input',e=>document.getElementById('p-cap-label').textContent=`${e.target.value} min / day`);
+    document.getElementById('parent-msg-btn').addEventListener('click',()=>showToast(`Message sent to ${parentData[document.getElementById('parent-child-select').value].mentor}`));
+    document.getElementById('parent-export-btn').addEventListener('click',()=>{const c=parentData[document.getElementById('parent-child-select').value],txt=`Vidyambha Progress Report\nStudent: ${c.name} (${c.grade})\nMentor: ${c.mentor}\nOutcome Score: ${c.score} (${c.gain})\nAttendance: ${c.att}\nHomework: ${c.hw.filter(h=>h.done).length}/${c.hw.length}\n`+c.outcomes.map(o=>`- ${o.s}: ${o.base}% -> ${o.curr}%`).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));a.download=`vidyambha-${c.name.toLowerCase()}-report.txt`;a.click();showToast('Report downloaded!');});
+
+    function renderFaqs(){const q=document.getElementById('faq-search').value.trim().toLowerCase(),list=faqs.filter(f=>(state.faqCat==='All'||f.cat===state.faqCat)&&(!q||f.q.toLowerCase().includes(q)||f.a.toLowerCase().includes(q)));document.getElementById('faq-list').innerHTML=list.map((f,i)=>`<div class="faq-item rounded-2xl border-2 border-[var(--border)] opaque-surface overflow-hidden" data-open="${i===0&&!q?'true':'false'}"><button type="button" class="faq-toggle w-full px-5 py-4 text-left flex justify-between gap-3"><span class="text-sm font-bold">${escapeHtml(f.q)}</span><svg class="faq-chev w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button><div class="faq-body"><div class="faq-inner px-5 pb-4 text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(f.a)}</div></div></div>`).join('');document.querySelectorAll('.faq-toggle').forEach(b=>b.addEventListener('click',()=>{const it=b.closest('.faq-item');it.dataset.open=it.dataset.open==='true'?'false':'true';}));}
+    document.querySelectorAll('.faq-cat-btn').forEach(b=>b.addEventListener('click',()=>{state.faqCat=b.dataset.faqCat;document.querySelectorAll('.faq-cat-btn').forEach(x=>x.className=x===b?'faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]':'faq-cat-btn px-3 py-1.5 rounded-full text-xs font-bold border border-[var(--border)] opaque-surface');renderFaqs();}));
+    document.getElementById('faq-search').addEventListener('input',renderFaqs);
+
+    const demoModal=document.getElementById('demo-modal');
+    const openDemo=(t)=>{document.getElementById('demo-modal-title').textContent=t||'Book a Free No-Screen Sunday Demo';document.getElementById('demo-loc-field').value=state.showAllIndia?'':`${state.city}, ${state.stateName}`;demoModal.classList.add('modal-open');document.body.style.overflow='hidden';};
+    const closeDemo=()=>{demoModal.classList.remove('modal-open');document.body.style.overflow='';};
+    document.getElementById('open-demo-btn').addEventListener('click',()=>openDemo());
+    document.getElementById('cta-demo-btn').addEventListener('click',()=>openDemo());
+    document.querySelectorAll('.partner-cta').forEach(b=>b.addEventListener('click',()=>openDemo(`Request ${b.dataset.partner}`)));
+    document.getElementById('close-demo-btn').addEventListener('click',closeDemo);
+    demoModal.addEventListener('click',e=>{if(e.target===demoModal)closeDemo();});
+    document.getElementById('demo-form').addEventListener('submit',e=>{e.preventDefault();e.target.reset();closeDemo();showToast('Spot reserved!');});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLocModal();closeDemo();}});
+
+    // ---------- Whiteboard ----------
+    const canvas=document.getElementById('board-canvas'),ctx=canvas.getContext('2d'),wrapper=document.getElementById('board-wrapper'),stickyLayer=document.getElementById('sticky-layer');
+    let tool='pen',color='#0f766e',brushSize=4,boardBg='grid',selectedEmoji='⭐',items=[],previewItem=null,drawing=false,dpr=Math.min(window.devicePixelRatio||1,2);
+    const getTheme=()=>{const s=getComputedStyle(document.documentElement);return{bg:s.getPropertyValue('--background').trim()||'#fffaf2',fg:s.getPropertyValue('--foreground').trim()||'#182230',border:s.getPropertyValue('--border').trim()||'#e2d4bf',muted:s.getPropertyValue('--muted-foreground').trim()||'#526071'};};
+    function resizeCanvas(){const r=wrapper.getBoundingClientRect();if(!r.width||!r.height)return;canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);}
+    function drawBg(w,h,t){ctx.fillStyle=t.bg;ctx.fillRect(0,0,w,h);if(boardBg==='plain')return;ctx.save();ctx.strokeStyle=t.border;ctx.fillStyle=t.border;if(boardBg==='dots'){for(let x=24;x<w;x+=28)for(let y=24;y<h;y+=28){ctx.beginPath();ctx.arc(x,y,1.3,0,Math.PI*2);ctx.fill();}}else if(boardBg==='grid'){ctx.lineWidth=0.7;for(let x=0;x<w;x+=30){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}for(let y=0;y<h;y+=30){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}else{ctx.lineWidth=0.8;for(let y=32;y<h;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}}ctx.restore();}
+    const col=(c,t)=>c==='auto'?t.fg:c;
+    function drawItem(it,t){ctx.save();ctx.lineCap='round';ctx.lineJoin='round';if(it.kind==='pen'||it.kind==='highlighter'||it.kind==='eraser'){ctx.strokeStyle=it.kind==='eraser'?t.bg:col(it.color,t);ctx.globalAlpha=it.kind==='highlighter'?0.28:1;ctx.lineWidth=it.kind==='eraser'?it.size*3.5:it.kind==='highlighter'?it.size*3.2:it.size;ctx.beginPath();ctx.moveTo(it.points[0].x,it.points[0].y);for(let i=1;i<it.points.length;i++)ctx.lineTo(it.points[i].x,it.points[i].y);if(it.points.length===1)ctx.lineTo(it.points[0].x+0.1,it.points[0].y+0.1);ctx.stroke();}else if(it.kind==='line'){ctx.strokeStyle=col(it.color,t);ctx.lineWidth=it.size;ctx.beginPath();ctx.moveTo(it.x1,it.y1);ctx.lineTo(it.x2,it.y2);ctx.stroke();}else if(it.kind==='rect'){ctx.strokeStyle=col(it.color,t);ctx.lineWidth=it.size;ctx.strokeRect(it.x1,it.y1,it.x2-it.x1,it.y2-it.y1);}else if(it.kind==='circle'){ctx.strokeStyle=col(it.color,t);ctx.lineWidth=it.size;ctx.beginPath();ctx.arc((it.x1+it.x2)/2,(it.y1+it.y2)/2,Math.hypot(it.x2-it.x1,it.y2-it.y1)/2,0,Math.PI*2);ctx.stroke();}else if(it.kind==='triangle'){ctx.strokeStyle=col(it.color,t);ctx.lineWidth=it.size;ctx.beginPath();ctx.moveTo((it.x1+it.x2)/2,it.y1);ctx.lineTo(it.x2,it.y2);ctx.lineTo(it.x1,it.y2);ctx.closePath();ctx.stroke();}else if(it.kind==='axes'){const{cx,cy,span}=it;ctx.strokeStyle=t.fg;ctx.fillStyle=t.muted;ctx.lineWidth=1.8;ctx.font='11px sans-serif';ctx.beginPath();ctx.moveTo(cx-span,cy);ctx.lineTo(cx+span,cy);ctx.moveTo(cx,cy-span*0.7);ctx.lineTo(cx,cy+span*0.7);ctx.stroke();ctx.textAlign='center';for(let i=-5;i<=5;i++){if(!i)continue;const tx=cx+i*30;ctx.beginPath();ctx.moveTo(tx,cy-4);ctx.lineTo(tx,cy+4);ctx.stroke();ctx.fillText(String(i),tx,cy+16);}ctx.textAlign='right';for(let j=-3;j<=3;j++){if(!j)continue;const ty=cy-j*30;ctx.beginPath();ctx.moveTo(cx-4,ty);ctx.lineTo(cx+4,ty);ctx.stroke();ctx.fillText(String(j),cx-8,ty+4);}}else if(it.kind==='numberline'){const{cx,y}=it,step=34;ctx.strokeStyle=t.fg;ctx.fillStyle=t.fg;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(cx-5.6*step,y);ctx.lineTo(cx+5.6*step,y);ctx.stroke();ctx.font='12px sans-serif';ctx.textAlign='center';for(let i=-5;i<=5;i++){const tx=cx+i*step;ctx.beginPath();ctx.moveTo(tx,y-6);ctx.lineTo(tx,y+6);ctx.stroke();ctx.fillText(String(i),tx,y+22);}}else if(it.kind==='fraction'){const{cx,cy,r,num,den}=it,step=(Math.PI*2)/den;for(let i=0;i<den;i++){ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,-Math.PI/2+i*step,-Math.PI/2+(i+1)*step);ctx.closePath();ctx.fillStyle=i<num?'#f59e0b':t.bg;ctx.fill();ctx.strokeStyle=t.fg;ctx.lineWidth=1.5;ctx.stroke();}ctx.fillStyle=t.fg;ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText(`${num}/${den}`,cx,cy+r+18);}else if(it.kind==='stamp'){ctx.font='28px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(it.emoji,it.x,it.y);}ctx.restore();}
+    function redrawBoard(){const r=wrapper.getBoundingClientRect();if(!r.width||!r.height)return;const t=getTheme();drawBg(r.width,r.height,t);items.forEach(i=>drawItem(i,t));if(previewItem)drawItem(previewItem,t);}
+    const pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+    canvas.addEventListener('pointerdown',e=>{const p=pos(e);if(tool==='stamp'){items.push({kind:'stamp',emoji:selectedEmoji,x:p.x,y:p.y});redrawBoard();return;}canvas.setPointerCapture(e.pointerId);drawing=true;previewItem=(tool==='pen'||tool==='highlighter'||tool==='eraser')?{kind:tool,color,size:brushSize,points:[p]}:{kind:tool,color,size:brushSize,x1:p.x,y1:p.y,x2:p.x,y2:p.y};redrawBoard();});
+    canvas.addEventListener('pointermove',e=>{if(!drawing||!previewItem)return;const p=pos(e);if(previewItem.points)previewItem.points.push(p);else{previewItem.x2=p.x;previewItem.y2=p.y;}redrawBoard();});
+    const endDraw=()=>{if(!drawing)return;drawing=false;if(previewItem)items.push(previewItem);previewItem=null;redrawBoard();};
+    canvas.addEventListener('pointerup',endDraw);canvas.addEventListener('pointercancel',endDraw);
+    document.querySelectorAll('.tool-btn').forEach(btn=>btn.addEventListener('click',()=>{tool=btn.dataset.tool;document.querySelectorAll('.tool-btn').forEach(b=>b.className='tool-btn px-2.5 py-1.5 rounded-lg text-xs font-bold '+(b===btn?'bg-[var(--primary)] text-[var(--primary-foreground)]':'border border-[var(--border)] opaque-surface'));document.getElementById('sticker-bar').classList.toggle('hidden',tool!=='stamp');}));
+    document.querySelectorAll('.sticker-choice').forEach(b=>b.addEventListener('click',()=>{selectedEmoji=b.dataset.emoji;document.querySelectorAll('.sticker-choice').forEach(x=>{x.classList.remove('border-[var(--primary)]');x.classList.add('border-[var(--border)]');});b.classList.add('border-[var(--primary)]');}));
+    document.querySelectorAll('.color-btn').forEach(b=>b.addEventListener('click',()=>{color=b.dataset.color;document.querySelectorAll('.color-btn').forEach(x=>{x.classList.remove('border-2','border-[var(--foreground)]');x.classList.add('border','border-[var(--border)]');});b.classList.add('border-2','border-[var(--foreground)]');}));
+    document.getElementById('brush-size').addEventListener('input',e=>brushSize=Number(e.target.value));
+    document.getElementById('board-bg').addEventListener('change',e=>{boardBg=e.target.value;redrawBoard();});
+    document.getElementById('undo-btn').addEventListener('click',()=>{items.pop();redrawBoard();});
+    document.getElementById('clear-btn').addEventListener('click',()=>{items=[];stickyLayer.innerHTML='';redrawBoard();});
+    document.getElementById('save-btn').addEventListener('click',()=>{const a=document.createElement('a');a.download='vidyambha-board.png';a.href=canvas.toDataURL('image/png');a.click();});
+    document.getElementById('axes-btn').addEventListener('click',()=>{const r=wrapper.getBoundingClientRect();items.push({kind:'axes',cx:r.width/2,cy:r.height/2,span:Math.min(180,r.width*0.36)});redrawBoard();});
+    document.getElementById('numberline-btn').addEventListener('click',()=>{const r=wrapper.getBoundingClientRect();items.push({kind:'numberline',cx:r.width/2,y:r.height*0.72});redrawBoard();});
+
+    const rulerOverlay=document.getElementById('ruler-overlay');let rAng=0,dgR=false,rx=0,ry=0;
+    document.getElementById('ruler-svg').innerHTML=Array.from({length:26},(_,i)=>`<line x1="${5+i*10}" y1="0" x2="${5+i*10}" y2="${i%5===0?12:6}" stroke="currentColor" stroke-width="1"/>${i%5===0?`<text x="${5+i*10}" y="19" font-size="8" text-anchor="middle" fill="currentColor">${i/5}</text>`:''}`).join('');
+    document.getElementById('ruler-btn').addEventListener('click',()=>rulerOverlay.classList.toggle('hidden'));
+    document.getElementById('ruler-close').addEventListener('click',()=>rulerOverlay.classList.add('hidden'));
+    document.getElementById('ruler-rot-l').addEventListener('click',()=>{rAng-=15;rulerOverlay.style.transform=`rotate(${rAng}deg)`;});
+    document.getElementById('ruler-rot-r').addEventListener('click',()=>{rAng+=15;rulerOverlay.style.transform=`rotate(${rAng}deg)`;});
+    rulerOverlay.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON')return;dgR=true;rx=e.clientX-rulerOverlay.offsetLeft;ry=e.clientY-rulerOverlay.offsetTop;rulerOverlay.setPointerCapture(e.pointerId);});
+    rulerOverlay.addEventListener('pointermove',e=>{if(!dgR)return;rulerOverlay.style.left=`${e.clientX-rx}px`;rulerOverlay.style.top=`${e.clientY-ry}px`;});
+    rulerOverlay.addEventListener('pointerup',()=>dgR=false);
+
+    const syncDrawer=()=>document.getElementById('math-widgets-drawer').classList.toggle('hidden',document.getElementById('fraction-widget').classList.contains('hidden')&&document.getElementById('dice-widget').classList.contains('hidden'));
+    function renderFrac(){const den=Number(document.getElementById('frac-den').value),nEl=document.getElementById('frac-num');nEl.max=String(den);if(Number(nEl.value)>den)nEl.value=String(den);const num=Number(nEl.value);document.getElementById('fraction-readout').textContent=`${num} / ${den}`;let out='';for(let i=0;i<den;i++){const a1=-Math.PI/2+i*2*Math.PI/den,a2=-Math.PI/2+(i+1)*2*Math.PI/den;out+=`<path d="M0 0 L${(Math.cos(a1)*50).toFixed(1)} ${(Math.sin(a1)*50).toFixed(1)} A50 50 0 ${2*Math.PI/den>Math.PI?1:0} 1 ${(Math.cos(a2)*50).toFixed(1)} ${(Math.sin(a2)*50).toFixed(1)} Z" fill="${i<num?'#f59e0b':'transparent'}" stroke="currentColor" stroke-width="1.8"/>`;}document.getElementById('fraction-svg').innerHTML=out;}
+    document.getElementById('fraction-toggle-btn').addEventListener('click',()=>{document.getElementById('fraction-widget').classList.toggle('hidden');syncDrawer();renderFrac();});
+    document.getElementById('dice-toggle-btn').addEventListener('click',()=>{document.getElementById('dice-widget').classList.toggle('hidden');syncDrawer();});
+    document.getElementById('frac-num').addEventListener('input',renderFrac);document.getElementById('frac-den').addEventListener('input',renderFrac);
+    document.getElementById('stamp-fraction-btn').addEventListener('click',()=>{const r=wrapper.getBoundingClientRect();items.push({kind:'fraction',cx:Math.max(90,r.width*0.25+(items.length%3)*110),cy:Math.max(90,r.height*0.4),r:50,num:Number(document.getElementById('frac-num').value),den:Number(document.getElementById('frac-den').value)});redrawBoard();});
+    let d1=4,d2=6,dOp='+';
+    document.getElementById('roll-dice-btn').addEventListener('click',()=>{d1=Math.floor(Math.random()*12)+1;d2=Math.floor(Math.random()*10)+1;document.getElementById('die-1').textContent=d1;document.getElementById('die-2').textContent=d2;document.getElementById('dice-ans').textContent='?';});
+    document.querySelectorAll('.op-btn').forEach(b=>b.addEventListener('click',()=>{dOp=b.dataset.op;document.getElementById('dice-op').textContent=dOp;document.getElementById('dice-ans').textContent='?';}));
+    document.getElementById('reveal-dice-btn').addEventListener('click',()=>document.getElementById('dice-ans').textContent=dOp==='+'?d1+d2:dOp==='−'?d1-d2:d1*d2);
+    document.getElementById('dice-to-note-btn').addEventListener('click',()=>addStickyNote(`Puzzle: ${d1} ${dOp} ${d2} = ?`,'#bbf7d0'));
+
+    const nCols=['#fef08a','#bfdbfe','#bbf7d0','#fed7aa'];let nCnt=0;
+    function addStickyNote(text='',bg){const note=document.createElement('div');note.className='sticky-note pointer-events-auto';note.style.background=bg||nCols[nCnt%nCols.length];note.style.left=`${18+(nCnt%4)*26}px`;note.style.top=`${18+(nCnt%3)*24}px`;nCnt++;note.innerHTML=`<div class="flex justify-between mb-1"><span class="text-xs font-bold text-gray-700">Note</span><button type="button" class="text-xs text-gray-600">✕</button></div><textarea rows="3" placeholder="Type idea...">${escapeHtml(text)}</textarea>`;note.querySelector('button').addEventListener('click',()=>note.remove());let dg=false,ox=0,oy=0;note.addEventListener('pointerdown',e=>{if(e.target.tagName==='TEXTAREA'||e.target.tagName==='BUTTON')return;dg=true;ox=e.clientX-note.offsetLeft;oy=e.clientY-note.offsetTop;note.setPointerCapture(e.pointerId);});note.addEventListener('pointermove',e=>{if(!dg)return;note.style.left=`${Math.max(4,Math.min(wrapper.clientWidth-note.offsetWidth-4,e.clientX-ox))}px`;note.style.top=`${Math.max(4,Math.min(wrapper.clientHeight-note.offsetHeight-4,e.clientY-oy))}px`;});note.addEventListener('pointerup',()=>dg=false);stickyLayer.appendChild(note);}
+    document.getElementById('add-sticky-btn').addEventListener('click',()=>addStickyNote(''));
+    document.querySelectorAll('.stamp-btn').forEach(b=>b.addEventListener('click',()=>{const rf=document.getElementById('reaction-float');rf.textContent=`Signal: ${b.dataset.stamp}`;rf.classList.remove('opacity-0');clearTimeout(b._t);b._t=setTimeout(()=>rf.classList.add('opacity-0'),2200);}));
+    document.getElementById('prompt-btn').addEventListener('click',()=>{document.getElementById('activity-label').textContent='Fun Activity:';document.getElementById('activity-text').textContent=state.activities[state.activityIdx%state.activities.length];state.activityIdx++;document.getElementById('activity-banner').classList.remove('hidden');});
+    document.getElementById('takeaway-btn').addEventListener('click',()=>{document.getElementById('activity-label').textContent='No-Screen Takeaway:';document.getElementById('activity-text').textContent='Close the screen! Fold a paper into quarters for this week\'s offline pod.';document.getElementById('activity-banner').classList.remove('hidden');});
+    document.getElementById('activity-close').addEventListener('click',()=>document.getElementById('activity-banner').classList.add('hidden'));
+
+    let tRun=false,isBrk=false,secs=15*60,tInt=null;
+    const updTimer=()=>document.getElementById('timer-display').textContent=`${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
+    document.getElementById('timer-toggle').addEventListener('click',()=>{tRun=!tRun;document.getElementById('timer-toggle').textContent=tRun?'Pause':'Start';if(tRun)tInt=setInterval(()=>{if(secs>0){secs--;updTimer();}else{tRun=false;clearInterval(tInt);document.getElementById('timer-toggle').textContent='Start';showToast(isBrk?'Break over!':'Eye break time!');}},1000);else clearInterval(tInt);});
+    document.getElementById('timer-mode').addEventListener('click',()=>{tRun=false;clearInterval(tInt);isBrk=!isBrk;secs=isBrk?5*60:15*60;document.getElementById('timer-toggle').textContent='Start';document.getElementById('timer-mode').textContent=isBrk?'15m Cap':'5m Break';updTimer();});
+    window.addEventListener('resize',()=>{if(state.view==='portal'&&state.activeTab==='board'){resizeCanvas();redrawBoard();}});
+    window.addEventListener('themechange',()=>{if(state.view==='portal'&&state.activeTab==='board')redrawBoard();});
+
+    // Boot
+    renderHeroPizza(); renderDayMoment(0); initLocPicker(); renderSlots(); renderDoubts(); renderBookings(); renderApply(); renderTeacherStats(); updateEcon(); renderParentPortal(); renderFaqs(); renderFrac();
+    addStickyNote('Try Fraction Pizza, Dice,\nX/Y Axes, or the Ruler!','#fef08a');
+  </script>
+
+<div id="auth-modal" class="hidden fixed inset-0 z-[100] bg-black/50 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+  <form id="auth-form" class="w-full max-w-sm rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between"><h2 id="auth-title" class="text-lg font-extrabold">Vidyambha sign in</h2><button id="auth-close-btn" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)]">Close</button></div>
+    <p class="text-xs text-[var(--muted-foreground)]">Use the account details provided by Vidyambha administration.</p>
+    <label class="block text-xs font-bold">Username<input id="auth-username" autocomplete="username" required class="mt-1 w-full rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-sm" /></label>
+    <label class="block text-xs font-bold">Password<input id="auth-password" type="password" autocomplete="current-password" required class="mt-1 w-full rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-sm" /></label>
+    <p id="auth-error" class="hidden text-xs text-red-600" role="alert"></p>
+    <button type="submit" class="w-full rounded-xl brand-cta py-2.5 text-sm font-bold">Sign in securely</button>
+  </form>
+</div>
+<div id="admin-parent-modal" class="hidden fixed inset-0 z-[100] bg-black/50 p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="admin-parent-title">
+  <form id="admin-parent-form" class="w-full max-w-sm rounded-2xl border border-[var(--border)] opaque-card p-5 space-y-3 shadow-2xl">
+    <div class="flex items-center justify-between"><h2 id="admin-parent-title" class="text-lg font-extrabold">Create parent account</h2><button id="admin-parent-close" type="button" class="px-2 py-1 rounded-lg border border-[var(--border)]">Close</button></div>
+    <label class="block text-xs font-bold">Username<input id="new-parent-username" minlength="3" required class="mt-1 w-full rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-sm" /></label>
+    <label class="block text-xs font-bold">Temporary password (12+ characters)<input id="new-parent-password" type="password" minlength="12" required class="mt-1 w-full rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-sm" /></label>
+    <label class="block text-xs font-bold">Linked student<select id="new-parent-student" required class="mt-1 w-full rounded-xl border border-[var(--border)] opaque-surface p-2.5 text-sm"></select></label>
+    <p id="admin-parent-error" class="hidden text-xs text-red-600" role="alert"></p>
+    <button type="submit" class="w-full rounded-xl brand-cta py-2.5 text-sm font-bold">Create account</button>
+  </form>
+</div>
+<script src="/static/js/api-bridge.js" defer></script>
+
+</body>
+</html>
